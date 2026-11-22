@@ -553,7 +553,7 @@ function bindDownloadButton() {
     const downloadButton = document.getElementById('downloadPortfolioPdf');
 
     if (!downloadButton) {
-        throw new Error('Portfolio PDF download button was not found.');
+        return;
     }
 
     downloadButton.addEventListener('click', async () => {

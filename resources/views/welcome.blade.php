@@ -19,7 +19,7 @@
         rel="stylesheet"
     >
 
-    @vite('resources/js/portfolio-pdf.js')
+    @vite(['resources/js/portfolio-pdf.js', 'resources/js/gsap-portfolio.js'])
 
     <style>
 
@@ -4168,6 +4168,28 @@
             }
         }
 
+        .gsap-ready .hero-title .text-reveal {
+            animation: none !important;
+        }
+
+        .gsap-ready .hero-title .line-one,
+        .gsap-ready .hero-title .line-two {
+            overflow: hidden;
+        }
+
+        .gsap-ready .project,
+        .gsap-ready .process-card,
+        .gsap-ready .certificate-card,
+        .gsap-ready .tl-item {
+            will-change: transform;
+        }
+
+        .gsap-ready #works .container,
+        .gsap-ready .process-grid,
+        .gsap-ready .certificate-grid {
+            perspective: 1200px;
+        }
+
         @media (max-width: 700px) {
             .container {
                 width: calc(100% - 40px);
@@ -4219,6 +4241,12 @@
             .hero-title {
                 font-size: clamp(52px, 13vw, 82px);
                 letter-spacing: -.07em;
+            }
+
+            .hero-title .line-two {
+                font-size: .72em;
+                line-height: .92;
+                white-space: nowrap;
             }
 
             .hero-subtitle {
@@ -4593,6 +4621,9 @@ body {
 .hero-title .line-two {
     color: #6558e8;
     text-shadow: none;
+    font-size: .78em;
+    line-height: .88;
+    white-space: nowrap;
 }
 
 .hero-subtitle {
@@ -5715,7 +5746,7 @@ body {
                     </span>
 
                     <span class="line-two">
-                        <span class="text-reveal" style="animation-delay: 0.3s">Silva Aulia Nursamsiah</span>
+                        <span class="text-reveal" style="animation-delay: 0.3s">Silva Aulia<br>Nursamsiah</span>
                     </span>
 
                 </h1>
