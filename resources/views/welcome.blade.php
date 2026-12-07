@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
 
     <meta
         name="description"
-        content="Portfolio Silva Aulia Nursamsiah — UI/UX Designer, Visual Designer, dan Informatics Engineering Student."
+        content="Portfolio of Silva Aulia Nursamsiah — UI/UX Designer, Visual Designer, and Informatics Engineering graduate."
     >
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4724,10 +4724,10 @@ body {
 .about-grid {
     align-items: start;
     padding: 36px;
-    border: 1px solid rgba(30, 30, 40, .08);
+    border: 1px solid rgba(217, 79, 140, .10);
     border-radius: 26px;
-    background: rgba(255, 255, 255, .82);
-    box-shadow: 0 18px 55px rgba(35, 34, 52, .045);
+    background: #fbf8fa;
+    box-shadow: 0 18px 55px rgba(217, 79, 140, .045);
 }
 
 .about-heading h2,
@@ -5622,6 +5622,161 @@ body {
     }
 }
 
+/* Soft depth around the interactive hero particles */
+.hero-photo img {
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 24px 28px rgba(102, 60, 87, .18));
+}
+
+.hero-content { perspective: 1100px; }
+
+.hero-photo {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.hero-photo-visual {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform-origin: 50% 68%;
+    will-change: transform;
+}
+
+.hero-photo-visual img,
+.hero-photo-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+.hero-photo-visual img.hero-photo-main {
+    z-index: 2;
+    filter: drop-shadow(0 24px 28px rgba(102, 60, 87, .18));
+    transition: opacity .2s ease;
+}
+
+.hero-photo-video {
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+
+.hero-photo.has-animation .hero-photo-main { opacity: 0; }
+.hero-photo.has-animation .hero-photo-video { opacity: 1; }
+
+.hero-photo::before {
+    left: 50%;
+    bottom: 52px;
+    width: min(300px, 82%);
+    height: min(300px, 82%);
+    border: 0;
+    background: radial-gradient(circle, rgba(255, 208, 227, .5), rgba(255, 235, 243, .16) 52%, transparent 72%);
+    box-shadow: none;
+    transform: translateX(-50%);
+    filter: blur(8px);
+}
+
+.hero-photo::after {
+    bottom: 18px;
+    width: 170px;
+    height: 18px;
+    background: rgba(111, 67, 103, .16);
+    filter: blur(16px);
+    transform: translateX(-50%);
+}
+
+.hero-mascot {
+    position: absolute;
+    z-index: 12;
+    top: 26px;
+    right: -78px;
+    width: 142px;
+    transform-origin: 50% 90%;
+    filter: drop-shadow(0 12px 14px rgba(15, 23, 42, .14));
+}
+
+.mascot-svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    animation: mascot-bob 3.8s ease-in-out infinite;
+}
+
+.mascot-body {
+    transform-box: fill-box;
+    transform-origin: 50% 12%;
+    animation: mascot-breathe 2.8s ease-in-out infinite;
+}
+
+.mascot-wave-arm,
+.mascot-point-arm {
+    transform-box: view-box;
+    transform-origin: 122px 116px;
+    transition: transform .32s cubic-bezier(.2,.8,.2,1);
+}
+
+.mascot-wave-arm { transform-origin: 122px 116px; }
+.mascot-point-arm { transform-origin: 53px 119px; }
+.hero-mascot.is-waving .mascot-wave-arm { animation: mascot-wave .32s ease-in-out 4 alternate; }
+.hero-mascot.is-pointing .mascot-wave-arm { animation: none; transform: rotate(-44deg) translate(-4px,-5px); }
+.hero-mascot.is-pointing .mascot-point-arm { transform: rotate(-28deg) translate(-3px,8px); }
+
+.mascot-eye-shape {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mascot-blink 4.6s ease-in-out infinite;
+}
+
+.mascot-pupils {
+    transform: translate(var(--eye-x, 0px), var(--eye-y, 0px));
+    transition: transform .16s ease-out;
+}
+
+.mascot-bubble {
+    position: absolute;
+    z-index: 2;
+    top: -18px;
+    left: -82px;
+    min-width: 112px;
+    padding: 9px 12px;
+    border: 1px solid rgba(34, 211, 238, .35);
+    border-radius: 13px 13px 13px 4px;
+    background: #0f172a;
+    color: #f8fafc;
+    font: 600 10px/1.2 "Manrope", sans-serif;
+    letter-spacing: .01em;
+    opacity: 0;
+    transform: translateY(7px) scale(.94);
+    transform-origin: bottom right;
+    transition: opacity .28s ease, transform .28s ease;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, .18);
+}
+
+.hero-mascot.is-speaking .mascot-bubble { opacity: 1; transform: translateY(0) scale(1); }
+.mascot-bubble i { display: inline-block; width: 1px; height: 10px; margin-left: 2px; background: #22d3ee; vertical-align: -1px; animation: mascot-caret .72s steps(2) infinite; }
+
+@keyframes mascot-bob { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-7px) rotate(1deg)} }
+@keyframes mascot-breathe { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.025)} }
+@keyframes mascot-wave { from{transform:rotate(4deg)} to{transform:rotate(-28deg)} }
+@keyframes mascot-blink { 0%,44%,48%,100%{transform:scaleY(1)} 46%{transform:scaleY(.08)} }
+@keyframes mascot-caret { 50%{opacity:0} }
+
+@media (max-width: 700px) {
+    .hero-mascot { top: 12px; right: -12px; width: min(100px, 27vw); }
+    .mascot-bubble { top: -28px; left: -55px; min-width: 104px; padding: 7px 9px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot-svg, .mascot-body, .mascot-eye-shape, .mascot-bubble i { animation: none !important; }
+    .hero-mascot { transition: none !important; }
+}
+
     </style>
 </head>
 
@@ -5666,7 +5821,7 @@ body {
         <div class="container nav-inner">
 
             <a href="#home" class="logo">
-                Portofolio<span>.</span>
+                Portfolio<span>.</span>
             </a>
 
 
@@ -5742,7 +5897,7 @@ body {
                 <h1 class="hero-title">
 
                     <span class="line-one">
-                        <span class="text-reveal">Portofolio</span>
+                        <span class="text-reveal">Portfolio</span>
                     </span>
 
                     <span class="line-two">
@@ -5771,17 +5926,69 @@ body {
                     </span>
                     <i>•</i>
                     <span>
-                        Administrasi
+                        Administration
                     </span>
                 </div>
 
 
                 <div class="hero-photo">
+                    <div class="hero-photo-visual">
+                        <video class="hero-photo-video" autoplay muted loop playsinline preload="auto" aria-label="Silva portrait animation">
+                            <source src="{{ asset('images/silva-portrait-animation.webm') }}?v=2" type="video/webm">
+                        </video>
+                        <img class="hero-photo-main" src="{{ asset('images/silva-hero-photo.png') }}" alt="Silva Aulia Nursamsiah">
+                    </div>
 
-                    <img
-                        src="{{ asset('images/silva-hero-photo.png') }}"
-                        alt="Silva Aulia Nursamsiah"
-                    >
+                    <div class="hero-mascot is-waving" id="heroMascot" role="group" aria-label="Animated portfolio mascot">
+                        <div class="mascot-bubble" aria-live="polite"><span id="mascotGreeting"></span><i aria-hidden="true"></i></div>
+                        <svg class="mascot-svg" viewBox="0 0 176 196" role="img" aria-label="3D animated student mascot wearing glasses and a hoodie">
+                            <defs>
+                                <radialGradient id="mascot-skin" cx="34%" cy="24%"><stop stop-color="#ffe2c2"/><stop offset=".68" stop-color="#f4b98b"/><stop offset="1" stop-color="#d98d6a"/></radialGradient>
+                                <linearGradient id="mascot-hoodie" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#155e75"/><stop offset=".48" stop-color="#0f334f"/><stop offset="1" stop-color="#071a35"/></linearGradient>
+                                <linearGradient id="mascot-hair" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#34435b"/><stop offset=".35" stop-color="#17243b"/><stop offset="1" stop-color="#080e1d"/></linearGradient>
+                                <linearGradient id="mascot-laptop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5f3fc"/><stop offset=".48" stop-color="#22d3ee"/><stop offset="1" stop-color="#0891b2"/></linearGradient>
+                                <linearGradient id="mascot-glasses" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#67e8f9"/><stop offset=".5" stop-color="#164e63"/><stop offset="1" stop-color="#082f49"/></linearGradient>
+                                <radialGradient id="mascot-cheek"><stop stop-color="#fb8b91" stop-opacity=".55"/><stop offset="1" stop-color="#fb8b91" stop-opacity="0"/></radialGradient>
+                                <filter id="mascot-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="2.5"/></filter>
+                            </defs>
+                            <ellipse cx="89" cy="184" rx="43" ry="6" fill="#0f172a" opacity=".18" filter="url(#mascot-shadow)"/>
+                            <g class="mascot-body">
+                                <path d="M49 115q2-18 18-22h40q19 4 21 23l7 43H41z" fill="url(#mascot-hoodie)" stroke="#09223a" stroke-width="3"/>
+                                <path d="M61 99q27 23 53 0l10 10-11 14H61l-11-14z" fill="#1a7182" stroke="#17445a" stroke-width="2"/>
+                                <path d="M76 111h19l10 42H67z" fill="#f8fafc" stroke="#d8e5ed" stroke-width="1.5"/>
+                                <path d="M83 115v9m7-9v9" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M55 120q-13 7-15 25l13 8 14-23M122 120q14 7 16 24l-13 8-14-23" fill="none" stroke="#0b2340" stroke-width="15" stroke-linecap="round"/>
+                                <path d="M55 117q-12 7-15 22m84-22q12 6 14 21" fill="none" stroke="#347b95" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+                                <g class="mascot-point-arm"><path d="M53 119Q38 126 27 141" fill="none" stroke="url(#mascot-skin)" stroke-width="11" stroke-linecap="round"/><path d="m28 140-8 1 6-7" fill="none" stroke="#f2bd91" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+                                <g class="mascot-wave-arm"><path d="M122 116q15-6 20-23" fill="none" stroke="url(#mascot-skin)" stroke-width="11" stroke-linecap="round"/><path d="M142 91q-2-9 5-13m-1 13q5-8 12-7m-17 4q-7-7-5-13" fill="none" stroke="#f4bd91" stroke-width="6" stroke-linecap="round"/></g>
+                                <path d="M61 153h55l12 23H50z" fill="#0c2743" stroke="#071a35" stroke-width="3" stroke-linejoin="round"/>
+                                <rect x="66" y="156" width="45" height="28" rx="4" fill="url(#mascot-laptop)" stroke="#d5fbff" stroke-width="1.5"/>
+                                <path d="M73 162h29m-29 5h22" stroke="#effdff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+                                <path d="M82 179h13" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M47 157q11 4 18 2m45-1q8 2 15-1" fill="none" stroke="#35a1b5" stroke-width="2" opacity=".7"/>
+                            </g>
+                            <path d="M47 78q-2-45 42-48 47 0 43 49l-3 23q-13 18-41 18-27 0-40-20z" fill="url(#mascot-hair)" stroke="#071a35" stroke-width="2"/>
+                            <ellipse cx="89" cy="76" rx="32" ry="36" fill="url(#mascot-skin)"/>
+                            <ellipse cx="59" cy="87" rx="8" ry="11" fill="url(#mascot-skin)"/>
+                            <ellipse cx="119" cy="87" rx="8" ry="11" fill="url(#mascot-skin)"/>
+                            <path d="M57 70q4-37 37-38 27 0 36 29-18-14-39-11-20 2-34 20" fill="url(#mascot-hair)"/>
+                            <path d="M62 72q10-12 23-4m9 0q13-8 23 4" fill="none" stroke="#6b3b37" stroke-width="2.5" stroke-linecap="round"/>
+                            <g class="mascot-eye-shape">
+                                <ellipse cx="76" cy="79" rx="7" ry="8.5" fill="#fff"/>
+                                <ellipse cx="103" cy="79" rx="7" ry="8.5" fill="#fff"/>
+                                <g class="mascot-pupils">
+                                    <ellipse cx="77" cy="80" rx="3.5" ry="4.8" fill="#164e63"/><ellipse cx="104" cy="80" rx="3.5" ry="4.8" fill="#164e63"/>
+                                    <circle cx="78" cy="78" r="1.5" fill="#fff"/><circle cx="105" cy="78" r="1.5" fill="#fff"/>
+                                </g>
+                            </g>
+                            <g fill="none" stroke="url(#mascot-glasses)" stroke-width="3.5"><rect x="63" y="69" width="26" height="21" rx="9"/><rect x="91" y="69" width="26" height="21" rx="9"/><path d="M89 76h2m26-3 5-2"/></g>
+                            <ellipse cx="68" cy="91" rx="9" ry="5" fill="url(#mascot-cheek)"/><ellipse cx="110" cy="91" rx="9" ry="5" fill="url(#mascot-cheek)"/>
+                            <path d="M87 85q-4 7 2 8" fill="none" stroke="#d98d6a" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M80 98q9 8 18 0" fill="none" stroke="#9f4e50" stroke-width="2.7" stroke-linecap="round"/>
+                            <path d="M82 99q7 4 14 0" fill="none" stroke="#fff4e8" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M63 59q15-24 39-20" fill="none" stroke="#93f4ff" stroke-width="2" stroke-linecap="round" opacity=".48"/>
+                        </svg>
+                    </div>
 
                     <span class="sparkle sparkle-1">✦</span>
                     <span class="sparkle sparkle-2">✦</span>
@@ -5795,7 +6002,7 @@ body {
 
                     <span>
                         <span class="m-icon">◉</span>
-                        Kab. Cianjur, Jawa Barat
+                        Cianjur Regency, West Java
                     </span>
 
                     <a href="mailto:silvaaulia166@gmail.com">
@@ -5845,9 +6052,9 @@ body {
                         class="button button-outline pdf-download-button"
                         id="downloadPortfolioPdf"
                         type="button"
-                        aria-label="Unduh portofolio sebagai PDF"
+                        aria-label="Download portfolio as PDF"
                     >
-                        Unduh Portofolio PDF
+                        Download Portfolio PDF
                         <span aria-hidden="true">↓</span>
                     </button> -->
 
@@ -5924,9 +6131,8 @@ body {
                         </p>
 
                         <h2>
-                            Designing with
-                            <em>purpose</em>
-                            and curiosity.
+                            Silva Aulia
+                            <em>Nursamsiah</em>
                         </h2>
 
                     </div>
@@ -5936,45 +6142,34 @@ body {
 
                         <p class="large-text">
 
-                            Fresh Graduate Teknik Informatika dengan fokus
-                            pada UI/UX Design, Frontend Development,
-                            dan Backend Development.
+                            I’m a recent Informatics Engineering graduate focused on
+                            UI/UX design and front-end and back-end development.
 
                         </p>
 
 
                         <p>
 
-                            Saya memiliki pemahaman dan pengalaman dalam
-                            pengembangan perangkat lunak, perancangan
-                            antarmuka pengguna, pengelolaan basis data,
-                            serta manajemen proyek IT. Saya menikmati
-                            proses mengubah ide dan permasalahan menjadi
-                            tampilan digital yang sederhana, menarik,
-                            dan mudah digunakan.
+                            I use Figma to map user flows, design interfaces, and turn
+                            wireframes into interactive prototypes.
 
                         </p>
 
 
                         <p>
 
-                            Terampil menggunakan Figma untuk membuat desain
-                            antarmuka, user flow, wireframe, dan prototype.
-                            Memahami pengelolaan basis data menggunakan
-                            MySQL, pengolahan data dengan Microsoft Excel,
-                            penyusunan dokumen dengan Microsoft Word,
-                            serta pengelolaan kode sumber menggunakan
-                            Git dan GitHub.
+                            I’ve built web applications with Laravel, managed databases
+                            with MySQL, and used Git and GitHub for version control.
+                            I also have experience managing IT projects, working with
+                            data in Excel, and writing project documentation in Word.
 
                         </p>
 
 
                         <p>
 
-                            Latar belakang Teknik Informatika juga
-                            membantu saya memahami bagaimana sebuah
-                            desain dapat diterapkan menjadi produk
-                            digital yang benar-benar berfungsi.
+                            My Informatics Engineering background helps me understand
+                            how a design can become a functional digital product.
 
                         </p>
 
@@ -6009,17 +6204,16 @@ body {
                         </p>
 
                         <h2>
-                            Universitas
-                            Suryakancana
+                            Suryakancana University
                         </h2>
 
                         <p class="education-major">
-                            S1 Teknik Informatika
+                            B.Sc. in Informatics Engineering
                         </p>
 
                         <div class="edu-badge">
-                            IPK 3,69 / 4,00
-                            <span>· Fresh Graduate</span>
+                            GPA 3.69 / 4.00
+                            <span>· Recent Graduate</span>
                         </div>
 
                     </div>
@@ -6029,13 +6223,11 @@ body {
 
                         <p>
 
-                            Mempelajari pengembangan perangkat lunak,
-                            pemrograman web, basis data, rekayasa
-                            perangkat lunak, serta perancangan antarmuka
-                            dan pengalaman pengguna. Aktif mengerjakan
-                            berbagai proyek website dan aplikasi sebagai
-                            penerapan kemampuan teknis, analisis kebutuhan,
-                            UI/UX, database, dan pengembangan sistem.
+                            Studied software development, web programming, databases,
+                            software engineering, and user interface and experience
+                            design. Applied these skills through website and app projects
+                            involving technical implementation, requirements analysis,
+                            UI/UX, databases, and system development.
 
                         </p>
 
@@ -6080,9 +6272,8 @@ body {
 
                     <p>
 
-                        Beberapa project yang saya kerjakan
-                        selama proses belajar dan mengembangkan
-                        kemampuan di bidang desain serta teknologi.
+                        A selection of projects created while developing my skills in
+                        design and technology.
 
                     </p>
 
@@ -6117,13 +6308,9 @@ body {
 
                         <p>
 
-                            Sistem pakar berbasis website untuk
-                            membantu menganalisis tingkat kebugaran
-                            member gym menggunakan metode Naive Bayes.
-
-                            Sistem menggunakan beberapa parameter
-                            fisik sebagai masukan untuk menghasilkan
-                            klasifikasi tingkat kebugaran.
+                            A web-based expert system that analyzes gym members' fitness
+                            levels using the Naive Bayes method. It uses several physical
+                            parameters to classify each member's fitness level.
 
                         </p>
 
@@ -6199,13 +6386,9 @@ body {
 
                         <p>
 
-                            Sistem informasi berbasis web untuk
-                            membantu pengelolaan Key Performance
-                            Indicator (KPI) pada Restoran Ikan Bakar
-                            Rawabango. Sistem dirancang untuk membantu
-                            proses pengelolaan pekerjaan, pemantauan
-                            kinerja, dan penyajian informasi secara
-                            lebih terstruktur.
+                            A web-based information system for managing Key Performance
+                            Indicators (KPIs) at Ikan Bakar Rawabango restaurant. It
+                            organizes task management, performance tracking, and reporting.
 
                         </p>
 
@@ -6285,7 +6468,7 @@ body {
 
                         <p>
 
-                            Platform daftar menu untuk restoran yang dirancang untuk membantu pengguna melihat dan memesan menu makanan dan minuman dengan mudah. Fokus desain berada pada tampilan menu yang menarik, informasi harga yang jelas, dan pengalaman pengguna yang menyenangkan.
+                            A restaurant menu platform that makes it easy to browse and order food and drinks. The design focuses on an engaging menu, clear pricing, and an enjoyable user experience.
 
                         </p>
 
@@ -6363,11 +6546,11 @@ body {
 
                         <p>
 
-                            Website berisi 24 browser-based developer tools
-                            yang mencakup formatter, converter, encoder/decoder,
+                            A website with 24 browser-based developer tools, including
+                            formatters, converters, encoders and decoders,
                             validator, Regex Tester, Timestamp Converter,
                             YAML↔JSON, CSV↔JSON, JSON↔XML, JavaScript minifier,
-                            CSS minifier, dan berbagai tools developer lainnya.
+                            CSS minifiers, and more.
 
                         </p>
 
@@ -6421,40 +6604,40 @@ body {
                         class="project-image project-orange pmb-carousel"
                         id="pmbCarousel"
                         role="region"
-                        aria-label="Galeri desain promosi PMB Fakultas Teknik UNSUR"
+                        aria-label="UNSUR Faculty of Engineering admissions campaign gallery"
                         aria-roledescription="carousel"
                     >
                         <div class="pmb-carousel-track">
-                            <div class="pmb-carousel-slide is-active" role="group" aria-roledescription="slide" aria-label="1 dari 5" aria-hidden="false">
-                                <img src="{{ asset('images/zona-ft-pmb-01.webp') }}" alt="Promosi PMB UNSUR dengan ajakan untuk mendaftar sekarang">
+                            <div class="pmb-carousel-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5" aria-hidden="false">
+                                <img src="{{ asset('images/zona-ft-pmb-01.webp') }}" alt="UNSUR admissions campaign encouraging applicants to apply now">
                             </div>
-                            <div class="pmb-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 dari 5" aria-hidden="true">
-                                <img src="{{ asset('images/zona-ft-pmb-02.webp') }}" alt="Desain pengumuman PMB telah dibuka untuk Fakultas Teknik Universitas Suryakancana">
+                            <div class="pmb-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
+                                <img src="{{ asset('images/zona-ft-pmb-02.webp') }}" alt="Admissions are open for the Faculty of Engineering at Suryakancana University">
                             </div>
-                            <div class="pmb-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 dari 5" aria-hidden="true">
-                                <img src="{{ asset('images/zona-ft-pmb-03.webp') }}" alt="Desain sambutan mahasiswa baru Fakultas Teknik tahun 2025">
+                            <div class="pmb-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
+                                <img src="{{ asset('images/zona-ft-pmb-03.webp') }}" alt="Welcome design for new Faculty of Engineering students in 2025">
                             </div>
-                            <div class="pmb-carousel-slide" role="group" aria-roledescription="slide" aria-label="4 dari 5" aria-hidden="true">
-                                <img src="{{ asset('images/zona-ft-pmb-04.webp') }}" alt="Informasi penerimaan mahasiswa baru tahun ajaran 2026/2027">
+                            <div class="pmb-carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
+                                <img src="{{ asset('images/zona-ft-pmb-04.webp') }}" alt="New student admissions information for the 2026/2027 academic year">
                             </div>
-                            <div class="pmb-carousel-slide" role="group" aria-roledescription="slide" aria-label="5 dari 5" aria-hidden="true">
-                                <img src="{{ asset('images/zona-ft-pmb-05.webp') }}" alt="Jadwal pendaftaran mahasiswa baru tahun ajaran 2026/2027">
+                            <div class="pmb-carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
+                                <img src="{{ asset('images/zona-ft-pmb-05.webp') }}" alt="New student application schedule for the 2026/2027 academic year">
                             </div>
                         </div>
 
-                        <button class="pmb-carousel-arrow pmb-carousel-prev" type="button" aria-label="Foto sebelumnya" aria-controls="pmbCarousel">
+                        <button class="pmb-carousel-arrow pmb-carousel-prev" type="button" aria-label="Previous image" aria-controls="pmbCarousel">
                             <span aria-hidden="true">‹</span>
                         </button>
-                        <button class="pmb-carousel-arrow pmb-carousel-next" type="button" aria-label="Foto berikutnya" aria-controls="pmbCarousel">
+                        <button class="pmb-carousel-arrow pmb-carousel-next" type="button" aria-label="Next image" aria-controls="pmbCarousel">
                             <span aria-hidden="true">›</span>
                         </button>
 
-                        <div class="pmb-carousel-dots" role="group" aria-label="Pilih foto">
-                            <button class="is-active" type="button" aria-label="Tampilkan foto 1" aria-current="true"></button>
-                            <button type="button" aria-label="Tampilkan foto 2"></button>
-                            <button type="button" aria-label="Tampilkan foto 3"></button>
-                            <button type="button" aria-label="Tampilkan foto 4"></button>
-                            <button type="button" aria-label="Tampilkan foto 5"></button>
+                        <div class="pmb-carousel-dots" role="group" aria-label="Choose an image">
+                            <button class="is-active" type="button" aria-label="Show image 1" aria-current="true"></button>
+                            <button type="button" aria-label="Show image 2"></button>
+                            <button type="button" aria-label="Show image 3"></button>
+                            <button type="button" aria-label="Show image 4"></button>
+                            <button type="button" aria-label="Show image 5"></button>
                         </div>
                     </div>
 
@@ -6465,32 +6648,32 @@ body {
                         </span>
 
                         <span class="project-category">
-                            SOCIAL MEDIA · PROMOSI PENDIDIKAN
+                            SOCIAL MEDIA · EDUCATION CAMPAIGN
                         </span>
 
                         <h3>
-                            Promosi PMB Fakultas Teknik UNSUR
+                            UNSUR Faculty of Engineering Admissions Campaign
                         </h3>
 
                         <p>
-                            Desain informasi dan promosi penerimaan mahasiswa baru Fakultas Teknik Universitas Suryakancana. Visual menonjolkan pengumuman Penerimaan Mahasiswa Baru dan mengarahkan calon mahasiswa ke informasi pendaftaran melalui Instagram.
+                            Admissions campaign and informational design for Suryakancana University's Faculty of Engineering. The visuals highlight the open application announcement and direct prospective students to application details on Instagram.
                         </p>
 
                         <div class="project-details">
 
                             <div>
                                 <span>
-                                    PERAN
+                                    ROLE
                                 </span>
 
                                 <strong>
-                                    Design grafis & Content Creator
+                                    Graphic Design & Content Creation
                                 </strong>
                             </div>
 
                             <div>
                                 <span>
-                                    KANAL
+                                    CHANNEL
                                 </span>
 
                                 <strong>
@@ -6506,7 +6689,7 @@ body {
                             rel="noopener noreferrer"
                             class="project-link"
                         >
-                            Lihat Postingan Instagram
+                            View Instagram Post
                             <span>↗</span>
                         </a>
 
@@ -6523,7 +6706,7 @@ body {
 
                         <img
                             src="{{ asset('images/warehouse-ui-flow.jpg') }}"
-                            alt="Alur layar aplikasi mobile operasional gudang untuk proses picking, barcode, dan verifikasi barang"
+                            alt="Warehouse operations mobile app flow for picking, barcode scanning, and item verification"
                         >
 
                     </div>
@@ -6540,23 +6723,21 @@ body {
                         </span>
 
                         <h3>
-                            Aplikasi Operasional Gudang
+                            Warehouse Operations App
                         </h3>
 
                         <p>
-                            Rancangan alur antarmuka mobile untuk mendukung
-                            operasional gudang, mulai dari masuk sebagai
-                            operator dan melihat ringkasan batch, hingga
-                            picking barang, pemindaian barcode, serta
-                            verifikasi hasil. Alur juga menampilkan kondisi
-                            berhasil dan penanganan verifikasi yang gagal.
+                            A mobile interface flow for warehouse operations, from
+                            operator sign-in and batch summaries to item picking,
+                            barcode scanning, and verification. The flow also covers
+                            successful outcomes and failed verification handling.
                         </p>
 
                         <div class="project-details">
 
                             <div>
                                 <span>
-                                    PERAN
+                                    ROLE
                                 </span>
 
                                 <strong>
@@ -6566,7 +6747,7 @@ body {
 
                             <div>
                                 <span>
-                                    CAKUPAN
+                                    SCOPE
                                 </span>
 
                                 <strong>
@@ -6619,9 +6800,8 @@ body {
                     
                     <p>
 
-                        Pengalaman bekerja di bidang desain antarmuka,
-                        pembuatan konten digital, serta promosi
-                        program studi kampus.
+                        Experience in interface design, digital content creation,
+                        and university program promotion.
                     </p>
 
                 </div>
@@ -6634,7 +6814,7 @@ body {
                         <span class="tl-dot"></span>
 
                         <span class="tl-date">
-                            OKT 2025 — DES 2025
+                            OCT 2025 — DEC 2025
                         </span>
 
                         <h3>
@@ -6648,24 +6828,18 @@ body {
                         <ul class="tl-points">
 
                             <li>
-                                Merancang antarmuka website desktop dan
-                                mobile menggunakan Figma dengan
-                                memperhatikan struktur halaman dan
-                                pengalaman pengguna.
+                                Designed desktop and mobile website interfaces in Figma,
+                                with careful attention to page structure and user experience.
                             </li>
 
                             <li>
-                                Menerjemahkan kebutuhan klien ke dalam
-                                rancangan UI/UX menggunakan flowmap dan
-                                user flow sebagai dasar alur navigasi
-                                dan interaksi pengguna.
+                                Translated client requirements into UI/UX designs, using
+                                flow maps and user flows to define navigation and interactions.
                             </li>
 
                             <li>
-                                Menyusun desain responsif dan mudah
-                                digunakan serta berkolaborasi dengan tim
-                                developer untuk memastikan desain dapat
-                                diimplementasikan sesuai kebutuhan proyek.
+                                Created responsive, user-friendly designs and collaborated
+                                with developers to ensure they met project requirements.
                             </li>
 
                         </ul>
@@ -6682,32 +6856,28 @@ body {
                         </span>
 
                         <h3>
-                            Promosi Fakultas
+                            Faculty Promotions
                         </h3>
 
                         <p class="tl-role">
-                            <em>Fakultas Teknik</em> — Universitas Suryakancana
+                            <em>Faculty of Engineering</em> — Suryakancana University
                         </p>
 
                         <ul class="tl-points">
 
                             <li>
-                                Mempromosikan program studi dan kegiatan
-                                Fakultas Teknik kepada calon mahasiswa
-                                melalui penyampaian informasi secara
-                                langsung dan media promosi.
+                                Promoted Faculty of Engineering programs and activities to
+                                prospective students through in-person outreach and media.
                             </li>
 
                             <li>
-                                Memberikan informasi terkait program studi,
-                                fasilitas, kegiatan, pendaftaran, dan
-                                lingkungan perkuliahan kepada calon mahasiswa.
+                                Shared information about programs, facilities, activities,
+                                admissions, and campus life with prospective students.
                             </li>
 
                             <li>
-                                Berkomunikasi dengan calon mahasiswa serta
-                                membantu menjawab pertanyaan terkait
-                                Fakultas Teknik dan kegiatan kampus.
+                                Communicated with prospective students and answered
+                                questions about the Faculty of Engineering and campus events.
                             </li>
 
                         </ul>
@@ -6734,21 +6904,17 @@ body {
                         <ul class="tl-points">
 
                             <li>
-                                Membuat dan mengelola konten digital
-                                Instagram dan TikTok serta menyesuaikan
-                                materi dengan target audiens.
+                                Created and managed Instagram and TikTok content, tailoring
+                                materials to each target audience.
                             </li>
 
                             <li>
-                                Mendesain materi visual dan melakukan
-                                editing foto/video untuk kebutuhan
-                                publikasi.
+                                Designed visual materials and edited photos and videos for publication.
                             </li>
 
                             <li>
-                                Berkomunikasi dengan klien dari proses
-                                produksi, penyesuaian materi, hingga
-                                publikasi.
+                                Communicated with clients throughout production, revisions,
+                                and publication.
                             </li>
 
                         </ul>
@@ -6794,10 +6960,8 @@ body {
 
                     <p>
 
-                        Pengalaman berorganisasi dalam divisions
-                        keuangan serta sekretariat yang membentuk
-                        kemampuan administrasi, dokumentasi,
-                        dan koordinasi tim.
+                        Organizational experience in finance and secretariat divisions,
+                        building skills in administration, documentation, and team coordination.
                     </p>
 
                 </div>
@@ -6814,39 +6978,33 @@ body {
                         </span>
 
                         <h3>
-                            Bendahara
+                            Treasurer
                         </h3>
 
                         <p class="tl-role">
-                            <em>KKN-T</em> — Bendahara Tim KKN-T
+                            <em>KKN-T</em> — Team Treasurer
                         </p>
 
                         <ul class="tl-points">
 
                             <li>
-                                Mencatat dan merekapitulasi pemasukan serta
-                                pengeluaran keuangan secara harian selama kegiatan
-                                KKN-T, termasuk kebutuhan konsumsi dan pelaksanaan
-                                program kerja (proker).
+                                Recorded and reconciled daily income and expenses during
+                                the KKN-T program, including meal costs and project expenses.
                             </li>
 
                             <li>
-                                Mengelola pencatatan anggaran untuk kebutuhan
-                                operasional, konsumsi anggota, serta pengadaan
-                                perlengkapan dan pelaksanaan program kerja.
+                                Tracked budgets for operations, team meals, supplies, and
+                                project activities.
                             </li>
 
                             <li>
-                                Menyusun laporan keuangan berdasarkan transaksi
-                                harian untuk memantau penggunaan dana dan memastikan
-                                kesesuaian antara anggaran dengan realisasi
-                                pengeluaran.
+                                Prepared financial reports from daily transactions to track
+                                spending and compare actual costs with the budget.
                             </li>
 
                             <li>
-                                Berkoordinasi dengan anggota tim terkait
-                                perencanaan anggaran, pemenuhan kebutuhan kegiatan,
-                                dan pertanggungjawaban penggunaan dana.
+                                Coordinated with team members on budget planning, event
+                                requirements, and financial accountability.
                             </li>
 
                         </ul>
@@ -6863,25 +7021,25 @@ body {
                         </span>
 
                         <h3>
-                            Sekretaris Kegiatan Studi Lapangan Cybersecurity
+                            Cybersecurity Field Study Secretary
                         </h3>
 
                         <p class="tl-role">
-                            <em>Universitas Suryakancana</em> — Studi Lapangan Mata Kuliah Cybersecurity
+                            <em>Suryakancana University</em> — Cybersecurity Course Field Study
                         </p>
 
                         <ul class="tl-points">
 
                             <li>
-                                Mengelola administrasi dan dokumentasi kegiatan studi lapangan mata kuliah Cybersecurity ke Bali dan Yogyakarta.
+                                Managed administration and documentation for a Cybersecurity field study in Bali and Yogyakarta.
                             </li>
 
                             <li>
-                                Mencatat informasi kegiatan serta membantu koordinasi antara peserta dan dosen.
+                                Recorded event information and coordinated communication between participants and faculty.
                             </li>
 
                             <li>
-                                Mendukung kelancaran kegiatan melalui pengelolaan informasi dan kebutuhan administrasi.
+                                Supported the trip by managing information and administrative needs.
                             </li>
 
                         </ul>
@@ -6898,7 +7056,7 @@ body {
                         </span>
 
                         <h3>
-                            Kesekretariatan
+                            Secretariat
                         </h3>
 
                         <p class="tl-role">
@@ -6908,27 +7066,27 @@ body {
                         <ul class="tl-points">
 
                             <li>
-                                Mengelola dan mengolah data administrasi sekitar 200 mahasiswa untuk mendukung proses pendataan dan pencatatan informasi.
+                                Managed administrative records for approximately 200 students, keeping information organized and up to date.
                             </li>
 
                             <li>
-                                Mengelola administrasi keuangan dengan nilai sekitar Rp50.000.000, termasuk pencatatan transaksi, rekapitulasi data keuangan, dan penyusunan laporan administrasi.
+                                Managed financial administration totaling approximately IDR 50,000,000, including transaction records, reconciliations, and reports.
                             </li>
 
                             <li>
-                                Memeriksa kelengkapan dan kesesuaian data administrasi serta keuangan untuk menjaga ketertiban dan akurasi pencatatan.
+                                Reviewed administrative and financial records for completeness and accuracy.
                             </li>
 
                             <li>
-                                Membuat dan mengelola saluran informasi untuk menyampaikan pengumuman, pembaruan informasi, serta kebutuhan administrasi kepada mahasiswa.
+                                Created and managed communication channels for announcements, updates, and student administrative needs.
                             </li>
 
                             <li>
-                                Berkoordinasi dengan panitia terkait pengumpulan data mahasiswa, pembaruan informasi, dan kebutuhan administrasi kegiatan.
+                                Coordinated student data collection, information updates, and event administration with committee members.
                             </li>
 
                             <li>
-                                Menyusun dan mengarsipkan dokumen administrasi serta rekapitulasi data untuk memudahkan penelusuran dan pelaporan.
+                                Organized and archived administrative documents and data summaries for easy reference and reporting.
                             </li>
 
                         </ul>
@@ -6955,21 +7113,18 @@ body {
                         <ul class="tl-points">
 
                             <li>
-                                Mengelola dan memperbarui data
-                                administrasi serta dokumentasi kegiatan
-                                organisasi.
+                                Managed and updated administrative records and
+                                documentation for organization activities.
                             </li>
 
                             <li>
-                                Menyusun dan mengarsipkan dokumen secara
-                                terstruktur untuk mendukung kebutuhan
-                                administrasi.
+                                Organized and archived documents to support
+                                administrative needs.
                             </li>
 
                             <li>
-                                Mencatat informasi kegiatan dan
-                                mengoordinasikan kebutuhan administrasi
-                                antaranggota.
+                                Recorded activity details and coordinated
+                                administrative needs across the team.
                             </li>
 
                         </ul>
@@ -6996,21 +7151,18 @@ body {
                         <ul class="tl-points">
 
                             <li>
-                                Mengelola data administrasi, agenda
-                                kegiatan, dan dokumen organisasi
-                                secara terstruktur.
+                                Maintained organized administrative records,
+                                activity schedules, and organization documents.
                             </li>
 
                             <li>
-                                Menyusun, mencatat, dan mengarsipkan
-                                dokumen untuk memudahkan pencarian
-                                informasi.
+                                Prepared, recorded, and archived documents
+                                to make information easy to find.
                             </li>
 
                             <li>
-                                Mengelola informasi kegiatan dan membantu
-                                memastikan kebutuhan administrasi
-                                terdokumentasi dengan baik.
+                                Managed activity information and ensured
+                                administrative records were complete.
                             </li>
 
                         </ul>
@@ -7070,10 +7222,8 @@ body {
 
                         <p>
 
-                            Memahami kebutuhan pengguna,
-                            permasalahan, tujuan project,
-                            dan konteks sebelum menentukan
-                            solusi desain.
+                            Understand user needs, challenges, project goals,
+                            and context before defining a design solution.
 
                         </p>
 
@@ -7096,9 +7246,8 @@ body {
 
                         <p>
 
-                            Mengembangkan ide melalui wireframe,
-                            visual design, prototype, typography,
-                            layout, dan user interface.
+                            Develop ideas through wireframes, visual design,
+                            prototypes, typography, layouts, and interfaces.
 
                         </p>
 
@@ -7121,10 +7270,9 @@ body {
 
                         <p>
 
-                            Mengubah rancangan menjadi produk
-                            digital dengan memperhatikan fungsi,
-                            struktur, responsiveness, dan
-                            pengalaman pengguna.
+                            Turn designs into digital products with attention
+                            to functionality, structure, responsiveness, and
+                            user experience.
 
                         </p>
 
@@ -7147,9 +7295,8 @@ body {
 
                         <p>
 
-                            Melakukan pengujian, evaluasi,
-                            perbaikan, dan memastikan hasil akhir
-                            dapat digunakan dengan baik.
+                            Test, evaluate, and refine the work to ensure
+                            the final product works well.
 
                         </p>
 
@@ -7192,11 +7339,9 @@ body {
 
                         <p>
 
-                            Latar belakang Teknik Informatika
-                            membantu saya memahami proses desain
-                            sekaligus teknologi yang digunakan
-                            untuk mewujudkan desain menjadi produk
-                            digital.
+                            My Informatics Engineering background helps me
+                            understand both the design process and the
+                            technology needed to bring digital products to life.
 
                         </p>
 
@@ -7509,8 +7654,8 @@ body {
 
                                 <div class="skill-tags">
 
-                                    <span class="skill-tag">Bahasa Indonesia (Ahli)</span>
-                                    <span class="skill-tag">Bahasa Inggris (Menengah)</span>
+                                    <span class="skill-tag">Indonesian (Fluent)</span>
+                                    <span class="skill-tag">English (Intermediate)</span>
 
                                 </div>
 
@@ -7578,8 +7723,8 @@ body {
 
 
                     <p>
-                        Pelatihan dan sertifikat yang mendukung
-                        pengembangan keterampilan profesional.
+                        Training and certifications that support my
+                        professional development.
                     </p>
 
                 </div>
@@ -7592,11 +7737,11 @@ body {
                         href="{{ asset('images/certificates/excel-for-business-simplilearn.webp') }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="Buka gambar sertifikat Excel for Business"
+                        aria-label="Open Excel for Business certificate image"
                     >
                         <img
                             src="{{ asset('images/certificates/excel-for-business-simplilearn.webp') }}"
-                            alt="Certificate of Completion untuk Excel for Business Course With Certificate dari Simplilearn SkillUp"
+                            alt="Certificate of Completion for the Excel for Business course from Simplilearn SkillUp"
                             loading="lazy"
                         >
                     </a>
@@ -7614,7 +7759,7 @@ body {
 
                         <p>
                             Menyelesaikan kursus online Excel for Business
-                            dari Simplilearn SkillUp.
+                            from Simplilearn SkillUp.
                         </p>
 
                         <div class="certificate-details">
@@ -7625,12 +7770,12 @@ body {
                             </div>
 
                             <div>
-                                <span>TANGGAL</span>
-                                <strong>29 Oktober 2026</strong>
+                                <span>DATE</span>
+                                <strong>October 29, 2026</strong>
                             </div>
 
                             <div>
-                                <span>KODE SERTIFIKAT</span>
+                                <span>CERTIFICATE CODE</span>
                                 <strong>10965327</strong>
                             </div>
 
@@ -7642,7 +7787,7 @@ body {
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Lihat Sertifikat
+                            View Certificate
                             <span aria-hidden="true">↗</span>
                         </a>
 
@@ -7658,11 +7803,11 @@ body {
                         href="{{ asset('images/certificates/toefl-prediction-test-2026.pdf') }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="Buka sertifikat prediction TOEFL dalam format PDF"
+                        aria-label="Open TOEFL prediction certificate PDF"
                     >
                         <img
                             src="{{ asset('images/certificates/toefl-prediction-test-2026.webp') }}"
-                            alt="Certificate of Achievement prediction TOEFL atas nama Silva Aulia Nursamsiah dengan skor total 553"
+                            alt="TOEFL Prediction Test Certificate of Achievement for Silva Aulia Nursamsiah, with a total score of 553"
                             loading="lazy"
                         >
                     </a>
@@ -7679,30 +7824,30 @@ body {
                         </h3>
 
                         <p>
-                            Mengikuti prediction test TOEFL yang diselenggarakan
-                            Kingdom English Course Malang bekerja sama dengan
-                            Kind English Course Pare.
+                            Completed a TOEFL prediction test organized by Kingdom
+                            English Course Malang in collaboration with Kind English
+                            Course Pare.
                         </p>
 
                         <div class="certificate-details">
 
                             <div>
-                                <span>SKOR TOTAL</span>
+                                <span>TOTAL SCORE</span>
                                 <strong>553</strong>
                             </div>
 
                             <div>
-                                <span>TANGGAL TES</span>
-                                <strong>12 Juli 2026</strong>
+                                <span>TEST DATE</span>
+                                <strong>July 12, 2026</strong>
                             </div>
 
                             <div>
-                                <span>BERLAKU HINGGA</span>
-                                <strong>12 Juli 2028</strong>
+                                <span>VALID THROUGH</span>
+                                <strong>July 12, 2028</strong>
                             </div>
 
                             <div>
-                                <span>NOMOR SERTIFIKAT</span>
+                                <span>CERTIFICATE NUMBER</span>
                                 <strong>15659/KINGDOM/TOEFL/2026</strong>
                             </div>
 
@@ -7714,7 +7859,7 @@ body {
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Lihat PDF Sertifikat
+                            View Certificate PDF
                             <span aria-hidden="true">↗</span>
                         </a>
 
@@ -7730,11 +7875,11 @@ body {
                         href="{{ asset('images/certificates/compfest-17-ai-innovation-challenge-speaker-2025.pdf') }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="Buka sertifikat pembicara COMPFEST 17 dalam format PDF"
+                        aria-label="Open COMPFEST 17 speaker certificate PDF"
                     >
                         <img
                             src="{{ asset('images/certificates/compfest-17-ai-innovation-challenge-speaker-2025.webp') }}"
-                            alt="Sertifikat COMPFEST Competition yang diberikan kepada Silva Aulia Nursamsiah sebagai Speaker of AI Innovation Challenge Talks di COMPFEST 17 pada 26 Mei 2025"
+                            alt="COMPFEST 17 certificate awarded to Silva Aulia Nursamsiah as a speaker at AI Innovation Challenge Talks on May 26, 2025"
                             loading="lazy"
                         >
                     </a>
@@ -7751,14 +7896,14 @@ body {
                         </h3>
 
                         <p>
-                            Menjadi pembicara dalam sesi AI Innovation
-                            Challenge Talks di COMPFEST 17.
+                            Spoke at the AI Innovation Challenge Talks
+                            session at COMPFEST 17.
                         </p>
 
                         <div class="certificate-details">
 
                             <div>
-                                <span>PERAN</span>
+                                <span>ROLE</span>
                                 <strong>Speaker</strong>
                             </div>
 
@@ -7768,8 +7913,8 @@ body {
                             </div>
 
                             <div>
-                                <span>TANGGAL</span>
-                                <strong>26 Mei 2025</strong>
+                                <span>DATE</span>
+                                <strong>May 26, 2025</strong>
                             </div>
 
                         </div>
@@ -7780,7 +7925,7 @@ body {
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Lihat PDF Sertifikat
+                            View Certificate PDF
                             <span aria-hidden="true">↗</span>
                         </a>
 
@@ -7814,8 +7959,8 @@ body {
 
             <p class="contact-description">
 
-                Saya terbuka untuk berdiskusi mengenai project,
-                desain, kolaborasi, maupun creative opportunities.
+                I’m open to discussing projects, design, collaboration,
+                and creative opportunities.
 
             </p>
 
@@ -7881,7 +8026,7 @@ body {
             <div class="footer-top">
 
                 <div class="footer-logo">
-                    Portofolio<span>.</span>
+                    Portfolio<span>.</span>
                 </div>
 
 
@@ -7889,7 +8034,7 @@ body {
 
                     <p>
                         UI/UX Designer · Frontend Developer ·
-                        Backend Developer · Fresh Graduate Teknik Informatika
+                        Backend Developer · Informatics Engineering Graduate
                     </p>
 
 
@@ -8211,7 +8356,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!backToTop) return;
 
-    // Tampilkan tombol ketika halaman di-scroll
+    // Show the button when the page is scrolled.
     function toggleBackToTop() {
         if (window.scrollY > 300) {
             backToTop.classList.add("show");
@@ -8224,7 +8369,7 @@ document.addEventListener("DOMContentLoaded", function () {
         passive: true
     });
 
-    // Kembali ke bagian paling atas
+    // Return to the top of the page.
     backToTop.addEventListener("click", function () {
         window.scrollTo({
             top: 0,
@@ -8240,8 +8385,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <button
     id="backToTop"
     type="button"
-    aria-label="Kembali ke atas"
-    title="Kembali ke atas"
+    aria-label="Back to top"
+    title="Back to top"
 >
     ↑
 </button>

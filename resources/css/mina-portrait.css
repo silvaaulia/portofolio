@@ -1,0 +1,41 @@
+.hero-portrait-wrap {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 10;
+    width: 400px;
+    transform: translate(-50%, -50%);
+    touch-action: pan-y;
+}
+@media (min-width: 640px) { .hero-portrait-wrap:not(.portfolio-portrait) { width: 500px; } }
+@media (min-width: 768px) { .hero-portrait-wrap:not(.portfolio-portrait) { width: 600px; } }
+@media (min-width: 1024px) { .hero-portrait-wrap:not(.portfolio-portrait) { width: clamp(640px, 78vh, 46vw); } }
+.hero-portrait-inner { position: relative; transition: transform .6s ease-in-out; will-change: transform; }
+.hero-portrait-inner img { display: block; width: 100%; height: auto; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+#faceFallback { padding: 0; border-radius: 0; background: transparent; }
+#faceGl { position: absolute; left: -35%; top: -35%; width: 170%; height: 170%; pointer-events: none; }
+#faceProps { position: absolute; inset: 0; pointer-events: none; }
+#faceFly, #faceHand { position: absolute; opacity: 0; transition: opacity .2s; transform: translate(-50%, -50%); }
+#faceFly { width: 6%; fill: #111; }
+#faceFly .wing { fill: rgba(220,235,255,.7); transform-origin: 16px 15px; animation: faceFlap .05s linear infinite alternate; }
+#faceFly .wing.r { animation-direction: alternate-reverse; }
+@keyframes faceFlap { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+#faceHand { width: 11%; fill: #fff; stroke: #0c0c0c; stroke-width: 1.4; stroke-linejoin: round; }
+#faceHand .grab { display: none; }
+#faceHand.shut .open { display: none; }
+#faceHand.shut .grab { display: block; }
+
+.ls-portrait .hero-portrait-wrap.ls-avatar {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 1;
+    width: 100%;
+    transform: none;
+    pointer-events: auto;
+}
+.ls-portrait .hero-portrait-inner { width: 100%; }
+@media (max-width: 700px) {
+    .ls-portrait .hero-portrait-wrap.ls-avatar { width: min(100%, 330px); margin-inline: auto; }
+}
+

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7fafb">
+  <meta name="description" content="Kimi Antonelli — driver_012 of GRID01 Racing Systems.">
+  <title>KIMI — GRID01 Racing Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/","lenis":"https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs"}}
+  </script>
+  <style>
+    :root {
+      --raw-color-ice-50:#f7fafb; --raw-color-ice-100:#ebeef1; --raw-color-ice-200:#dfe5e9;
+      --raw-color-steel-400:#b6c1c8; --raw-color-ink-950:#090a0b; --raw-color-ink-900:#0e0f14;
+      --raw-color-ink-800:#1b1d24; --raw-color-ink-700:#2a2d36; --raw-color-slate-500:#7a7a7a;
+      --raw-color-slate-600:#4d4d4d; --raw-color-slate-900:#1e1e1e; --raw-color-cyan-400:#02d2e3;
+      --raw-color-stone-600:#535450; --raw-color-white:#fff;
+      --background:var(--raw-color-ice-50); --foreground:var(--raw-color-ink-950);
+      --foreground-muted:rgb(9 10 11 / .42); --surface-dark:var(--raw-color-ink-900);
+      --surface-black:var(--raw-color-ink-950); --surface-soft:var(--raw-color-ice-200);
+      --foreground-on-dark:var(--raw-color-white); --foreground-on-dark-muted:var(--raw-color-steel-400);
+      --accent:var(--raw-color-cyan-400); --font-impact:"Oswald",Impact,sans-serif;
+      --font-sans:"Space Grotesk",system-ui,sans-serif; --ease:cubic-bezier(.2,0,0,1);
+      --gutter:clamp(24px,2.2222cqw,42px);
+    }
+    *{box-sizing:border-box} html{font-size:16px;scroll-behavior:auto;background:var(--background)}
+    @media(min-width:1921px){html{font-size:calc(16px * 100vw / 1920)}}
+    @media(min-width:1441px) and (max-width:1920px){html{font-size:1.111111vw}}
+    @media(max-width:1279px){html{font-size:16px}}
+    body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-sans);min-height:100vh;overflow-x:clip}
+    a{color:inherit;text-decoration:none} button{font:inherit;color:inherit} img{display:block;max-width:100%}
+    .eyebrow,.meta,.nav-links,.small-copy,.stat-label,.footer-copy{font-size:12px;line-height:.95;letter-spacing:.04em;text-transform:uppercase}
+    .display{font-family:var(--font-impact);font-weight:700;text-transform:uppercase;line-height:.9;letter-spacing:-.035em}
+    .accent{color:var(--accent)}
+    #stack{position:relative;background:var(--surface-black);isolation:isolate}
+    .layer{position:sticky;top:0;min-height:100svh;overflow:hidden;isolation:isolate}
+    .layer-inner{position:relative;min-height:100svh;transform-origin:center;will-change:transform}
+    .shade{position:absolute;inset:0;z-index:40;pointer-events:none;background:var(--surface-black);opacity:0}
+    .hero{background:var(--background);color:var(--foreground);z-index:1}
+    .hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    .hero-fallback{position:absolute;z-index:0;left:50%;bottom:-3%;height:106%;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain;opacity:.16;filter:grayscale(1);transition:opacity .5s}
+    .hero.webgl-ready .hero-fallback{opacity:0}
+    .hero-copy-ramp{display:none}
+    .hero-content{position:relative;z-index:10;min-height:100svh;padding:24px var(--gutter);display:flex;flex-direction:column;isolation:isolate}
+    .masthead{height:30px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:30}
+    .brand{width:106px;height:25px;object-fit:contain;object-position:left center}
+    .nav-links{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:clamp(20px,4vw,64px);font-size:14px;white-space:nowrap}
+    .nav-links a,.garage-link{transition:color .15s var(--ease)} .nav-links a:hover,.garage-link:hover{color:var(--accent)}
+    .garage-link{font-size:14px;font-weight:700;text-transform:uppercase}
+    .menu-toggle,.mobile-sheet{display:none}
+    .hero-middle{flex:1;display:flex;align-items:center;justify-content:space-between;gap:2rem;position:relative}
+    .identity{position:relative;display:flex;align-items:center;gap:6.0625rem;max-width:52rem}
+    .driver-id{position:absolute;left:20.0625rem;top:-1.1rem;color:var(--foreground-muted)}
+    h1{font-size:clamp(70px,6rem,120px);margin:0;max-width:6em}
+    .identity-name{position:relative}
+    .identity-meta{display:grid;gap:16px;padding-top:18px}
+    .identity-meta div{display:flex;align-items:center;gap:9px;font-size:18px;line-height:.9;text-transform:uppercase;white-space:nowrap}
+    .identity-meta img{width:auto;height:18px;object-fit:contain}
+    .scene-fit{position:absolute;inset:0;pointer-events:none;z-index:-1}
+    .hero-panels{width:218px;display:flex;flex-direction:column;gap:28px;align-self:center;text-transform:uppercase}
+    .bracket-panel{position:relative;padding:16px 12px;width:100%}
+    .bracket-panel::before,.bracket-panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--foreground),var(--foreground)) left top/10px 1px no-repeat,linear-gradient(var(--foreground),var(--foreground)) left top/1px 10px no-repeat,linear-gradient(var(--foreground),var(--foreground)) right top/10px 1px no-repeat,linear-gradient(var(--foreground),var(--foreground)) right top/1px 10px no-repeat,linear-gradient(var(--foreground),var(--foreground)) left bottom/10px 1px no-repeat,linear-gradient(var(--foreground),var(--foreground)) left bottom/1px 10px no-repeat,linear-gradient(var(--foreground),var(--foreground)) right bottom/10px 1px no-repeat,linear-gradient(var(--foreground),var(--foreground)) right bottom/1px 10px no-repeat}
+    .meet-lines{display:grid;gap:8px;font-size:14px;line-height:.95}
+    .stats{padding:12px 12px 15px}.stat-row{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center;min-height:50px;border-bottom:1px solid rgb(9 10 11 / .22)}
+    .stat-row:last-child{border-bottom:0}.stat-icon{color:var(--accent);font-size:17px}.stat-label{color:var(--foreground-muted);font-size:10px}.stat-value{font:500 30px/.9 var(--font-impact);letter-spacing:-.08em}
+    .hero-actions{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:2rem;padding-bottom:8px}
+    .trailer{display:flex;align-items:center;gap:12px;font-size:13px;text-transform:uppercase}.play{width:32px;height:32px;border:1px solid var(--foreground);border-radius:50%;display:grid;place-items:center;font-size:11px}
+    .cta{position:relative;min-width:220px;height:50px;background:var(--surface-dark);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;gap:26px;clip-path:polygon(0 0,100% 0,100% 84%,96.8% 100%,0 100%);font:500 20px/.9 var(--font-sans);text-transform:uppercase;transition:color .25s;isolation:isolate}
+    .cta::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease);z-index:-1}.cta:hover{color:var(--surface-black)}.cta:hover::before{transform:scaleX(1)}
+    .arrow{transition:transform .15s}.cta:hover .arrow{transform:translateX(5px)}
+    .socials{display:flex;justify-content:flex-end;gap:30px;font-size:12px;text-transform:uppercase}.socials a:hover{color:var(--accent)}
+    .section-head{position:relative;z-index:5;max-width:490px}.section-head h2{font-size:clamp(54px,5.5vw,82px);margin:0;color:var(--accent)}
+    .section-head p{max-width:290px;margin:30px 0 0;font-size:16px;line-height:1.35;text-transform:uppercase}
+    .season{z-index:2;background:var(--surface-black);color:var(--foreground-on-dark)}
+    .season-inner{padding:clamp(36px,4.86vw,72px) var(--gutter) 34px;display:flex;flex-direction:column;justify-content:space-between}
+    .season .section-head{max-width:420px}.season .section-head h2{font-size:clamp(55px,5.5vw,80px)}
+    .season .section-head p{font-size:17px}.season-map{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;z-index:0;opacity:.95;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
+    .season-map svg{width:min(100%,1440px);height:100%;overflow:visible}.map-grid{stroke:#4d4d4d;stroke-width:2;stroke-dasharray:12 9;animation:gridcrawl 7s linear infinite}.map-rings{fill:none;stroke:#1e1e1e;stroke-width:2}.map-track{fill:none;stroke:#ebeef1;stroke-width:26;stroke-linecap:round;stroke-linejoin:round}.map-trace{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:4805.57;stroke-dashoffset:4805.57;filter:drop-shadow(0 0 7px var(--accent))}
+    .season.is-active .map-trace{animation:lap 6s cubic-bezier(.28,.08,.16,1) forwards}.hub-ping{fill:none;stroke:var(--accent);stroke-width:2;transform-origin:center;animation:ping 4.2s ease-out infinite}.chequer{position:absolute;top:0;left:0;width:100%;height:34vh;pointer-events:none;z-index:8;opacity:.7}
+    .season-plate{align-self:flex-end;position:relative;z-index:10;width:277px;min-height:78px;margin-top:auto;display:grid;grid-template-columns:83px 1fr;border:1px solid var(--accent);background:var(--surface-black);clip-path:polygon(0 0,100% 0,100% 88%,97% 100%,0 100%)}
+    .plate-brand{border-right:1px solid var(--accent);display:grid;place-items:center;text-align:center;font-size:12px;line-height:.9;text-transform:uppercase}.plate-brand strong{display:block;font:500 25px/.9 var(--font-impact);color:var(--accent)}
+    .plate-stats{display:grid;align-content:center;gap:6px;padding:8px 12px;font-size:12px;line-height:.9;text-transform:uppercase}.plate-stats div{display:flex;gap:8px}.plate-stats b{color:var(--accent)}
+    .timeline{position:relative;z-index:20;background:var(--surface-black);color:var(--foreground-on-dark);padding:clamp(100px,12vw,175px) var(--gutter) 11vw;overflow:hidden}
+    .timeline-title{position:absolute;top:36px;right:var(--gutter);z-index:5;text-align:right;color:var(--accent);font-size:clamp(52px,5.5vw,80px);margin:0}
+    .timeline-rail{position:absolute;top:0;bottom:8%;left:50%;width:1px;background:rgb(255 255 255 / .2);z-index:2}.timeline-progress{height:0;width:1px;background:white;position:absolute;top:0;left:0}
+    .timeline-marker{position:sticky;top:48vh;width:10px;height:10px;background:white;transform:translate(-50%,-50%);z-index:4;margin-left:50%;margin-bottom:-10px;transition:transform .2s}
+    .timeline-row{position:relative;min-height:clamp(210px,32.1vw,462px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8vw;transition:opacity .7s var(--ease)}
+    .timeline-row:nth-of-type(even) .timeline-card{grid-column:2}.timeline-row:nth-of-type(even) .timeline-copy{grid-column:1;grid-row:1;text-align:right}
+    .timeline-card{position:relative;width:min(100%,710px);aspect-ratio:710/462;overflow:hidden;background:rgb(255 255 255 / .1);clip-path:polygon(0 0,97% 0,100% 4%,100% 100%,3% 100%,0 96%);transition:inset .7s var(--ease)}
+    .timeline-card img{width:100%;height:110%;object-fit:cover;filter:saturate(.78);transform:translateY(-4%);transition:transform .7s var(--ease),filter .7s}
+    .timeline-card:hover img{transform:translateY(0) scale(1.025);filter:saturate(1)}
+    .timeline-year{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);font:700 clamp(38px,3vw,54px)/.95 var(--font-impact);pointer-events:none;text-shadow:0 2px 12px #000}
+    .timeline-copy{font-size:clamp(14px,1.25vw,18px);text-transform:uppercase;line-height:1.2;max-width:360px}.timeline-copy strong{display:block;margin-bottom:10px}.timeline-row.center{grid-template-columns:1fr 1fr}.timeline-row.center .timeline-card{grid-column:1}.timeline-row.center .timeline-copy{grid-column:2}
+    .timeline:hover .timeline-row:not(:hover){opacity:.52}
+    .paddock{position:relative;min-height:100svh;overflow:hidden;background:var(--background);color:var(--foreground);container-type:inline-size}
+    .contours{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.28}
+    .paddock-band{position:absolute;inset:auto 0 0;height:clamp(150px,11.74cqw,190px);background:var(--surface-black);z-index:1}
+    .paddock-portrait{position:absolute;z-index:3;height:102%;width:auto;max-width:none;left:65.7%;bottom:0;transform:translateX(-50%);object-fit:cover;pointer-events:none;mask-image:linear-gradient(to bottom,#000 0 62%,transparent 77%)}
+    .paddock-title{position:absolute;z-index:5;left:var(--gutter);top:var(--gutter);margin:0;font-size:clamp(58px,6.7vw,96px)}
+    .paddock-copy{position:absolute;z-index:5;left:var(--gutter);bottom:calc(clamp(150px,11.74cqw,190px) + 32px);max-width:340px;text-transform:uppercase;font-size:16px;line-height:1.2}
+    .paddock-copy .cta{margin-top:22px;width:217px;min-width:0;font-size:16px;height:50px;border:1px solid var(--accent)}
+    .paddock-stats{position:absolute;z-index:5;right:var(--gutter);top:22%;width:240px;text-transform:uppercase}
+    .paddock-stat{display:flex;justify-content:space-between;align-items:end;padding:14px 0;border-bottom:1px solid rgb(9 10 11 / .3)}.paddock-stat small{display:block;color:var(--foreground-muted);font-size:10px}.paddock-stat strong{font:500 36px/.8 var(--font-impact);letter-spacing:-.08em}
+    .calendar{position:absolute;z-index:5;left:0;right:0;bottom:0;min-height:clamp(150px,11.74cqw,190px);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:16px var(--gutter) 20px;color:white;text-transform:uppercase}
+    .calendar::before{content:"";position:absolute;top:40%;left:25%;right:24%;border-top:1px dashed rgb(255 255 255 / .5)}
+    .round{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--raw-color-steel-400);line-height:1.3}.round strong{display:block;font:700 18px/.95 var(--font-impact);color:white;margin:7px 0}.round.live,.round.live strong{color:var(--accent)}.round-marker{display:block;width:10px;height:10px;border:1px solid white;border-radius:50%;margin:10px auto 0;background:var(--surface-black)}.round.live .round-marker{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 0 rgb(2 210 227 / .5);animation:pulse 3.2s infinite}
+    .footer{position:relative;min-height:100svh;background:var(--accent);padding:16px;overflow:hidden;container-type:inline-size}
+    .footer-panel{position:absolute;inset:1.1111cqw;background:var(--surface-black);color:white;overflow:hidden}
+    .footer-contours{position:absolute;inset:0;width:100%;height:100%;opacity:.12}
+    .footer-logo{position:absolute;z-index:20;left:var(--gutter);top:var(--gutter);width:106px;height:25px;object-fit:contain;filter:brightness(0) saturate(100%) invert(73%) sepia(98%) saturate(1530%) hue-rotate(135deg) brightness(95%)}
+    .footer-title{position:absolute;z-index:20;top:var(--gutter);right:var(--gutter);margin:0;color:var(--accent);font-size:clamp(56px,6.7vw,96px);text-align:right}
+    .footer-nav{position:absolute;z-index:20;top:50%;left:var(--gutter);transform:translateY(-50%);display:grid;gap:12px;font:700 clamp(30px,2.5vw,36px)/.95 var(--font-impact);text-transform:uppercase}
+    .footer-nav a{transition:color .2s,transform .2s}.footer-nav a:hover{color:var(--accent);transform:translateX(7px)}
+    .footer-figure{position:absolute;z-index:10;left:50%;bottom:-2%;height:96%;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain;pointer-events:none}
+    .footer-helmet{position:absolute;z-index:11;left:50%;top:2%;height:83%;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain;pointer-events:none}
+    .footer-bottom{position:absolute;z-index:20;bottom:var(--gutter);left:var(--gutter);right:var(--gutter);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;font-size:12px;text-transform:uppercase}
+    .footer-bottom .cta{background:transparent;border:1px solid var(--accent);min-width:275px;height:50px;font-size:16px;clip-path:polygon(0 0,100% 0,100% 82%,96.8% 100%,0 100%)}
+    .footer-bottom .cta::before{background:var(--accent)}.footer-socials{display:flex;justify-content:flex-end;gap:24px}.footer-socials a:hover{color:var(--accent)}
+    [data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}[data-reveal].shown{opacity:1;transform:translateY(0)}
+    .loading-veil{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:var(--background);transition:opacity .7s var(--ease),visibility .7s;pointer-events:auto}
+    .loading-veil.done{opacity:0;visibility:hidden;pointer-events:none}.loader-center{text-align:center}.helmet-loader{width:115px;height:136px;margin:auto;background:var(--foreground);opacity:.18;mask:url("https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/helmet-mask.png") center/contain no-repeat;-webkit-mask:url("https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/helmet-mask.png") center/contain no-repeat;position:relative;overflow:hidden}
+    .helmet-fill{position:absolute;inset:0;background:var(--foreground);transform:scaleY(.7);transform-origin:top;animation:loaderfill 1.7s ease-in-out infinite alternate}.loader-name{margin-top:26px;font-size:14px;letter-spacing:.18em;text-transform:uppercase}.loader-meter{position:absolute;bottom:0;left:0;width:100%;height:4px;background:var(--raw-color-ice-200)}.loader-meter i{display:block;height:100%;width:33%;background:var(--foreground);animation:meter 1.5s ease-in-out infinite alternate}
+    .error-banner{position:fixed;right:16px;bottom:16px;z-index:120;max-width:min(520px,calc(100vw - 32px));padding:12px 16px;background:#ff6b00;color:#090a0b;font:600 12px/1.4 var(--font-sans);display:none;overflow-wrap:anywhere}.error-banner.show{display:block}
+    @keyframes loaderfill{to{transform:scaleY(1)}}@keyframes meter{to{width:70%}}@keyframes gridcrawl{to{stroke-dashoffset:-20.5}}@keyframes ping{0%{transform:scale(.1);opacity:.4}100%{transform:scale(1);opacity:0}}@keyframes pulse{70%{box-shadow:0 0 0 12px rgb(2 210 227 / 0)}100%{box-shadow:0 0 0 0 rgb(2 210 227 / 0)}}@keyframes lap{to{stroke-dashoffset:0}}
+    @media(max-width:1279px){
+      .nav-links,.garage-link{display:none}.menu-toggle{display:grid;gap:5px;border:0;background:none;padding:10px;margin-right:-10px;cursor:pointer}.menu-toggle span{display:block;width:24px;height:1px;background:var(--foreground)}
+      .hero-copy-ramp{display:block;position:absolute;inset:auto 0 0;height:26%;z-index:3;background:linear-gradient(to bottom,transparent,var(--background))}
+      .hero-content{padding-top:16px}.hero-middle{align-items:flex-end;padding-bottom:20px}.identity{display:block;max-width:100%;padding-bottom:8px}.driver-id{position:static;margin:0 0 12px}.identity-meta{gap:10px;padding-top:16px}.identity-meta div{font-size:14px}.hero-panels{width:193px;align-self:flex-start;margin-top:10vh}.hero-actions{grid-template-columns:1fr auto;padding-bottom:10px}.trailer{display:none}.socials{grid-column:2}.hero-actions>.cta{grid-column:1;grid-row:1}
+      .mobile-sheet{position:fixed;inset:0;z-index:80;background:var(--background);padding:24px 32px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.mobile-sheet.open{opacity:1;visibility:visible}.sheet-top{display:flex;justify-content:space-between;align-items:center}.sheet-close{border:0;background:none;font-size:32px}.sheet-nav{flex:1;display:grid;align-content:center;gap:16px;font:700 clamp(42px,8vw,72px)/.95 var(--font-impact);text-transform:uppercase}.sheet-nav a{transition:color .15s}.sheet-nav a:hover{color:var(--accent)}
+    }
+    @media(max-width:1023px){.identity{max-width:60%}.hero-panels{position:absolute;right:var(--gutter);top:10%;width:170px}.season-map{mask-image:none}.paddock-portrait{height:88%;left:58%}.paddock-stats{width:190px;top:26%}.timeline-title{top:34px}}
+    @media(max-width:639px){
+      .hero-content{padding:18px 24px 20px}.hero-middle{align-items:flex-end;padding-bottom:14px}.identity{max-width:100%;padding-bottom:0}.identity h1{font-size:70px}.driver-id{margin-bottom:8px}.identity-meta div{font-size:12px}.hero-panels{display:none}.hero-actions{display:flex;justify-content:flex-start}.socials{display:none}.hero-fallback{height:70%;bottom:0;left:55%}.hero-copy-ramp{height:30%}
+      .season{min-height:680px}.season-inner{min-height:680px;padding:34px 24px 24px}.season .section-head h2{font-size:54px}.season .section-head p{font-size:14px;max-width:260px}.season-map svg{width:150%;height:85%;transform:translateY(40px)}.season-plate{width:277px;align-self:flex-start;margin-bottom:170px}.chequer{height:24vh}
+      .timeline{padding:90px 24px 80px}.timeline-title{position:relative;top:auto;right:auto;text-align:left;font-size:40px;margin:0 0 42px}.timeline-rail,.timeline-marker{display:none}.timeline-row,.timeline-row.center{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-height:0;margin:38px 0 52px}.timeline-row:nth-of-type(even){align-items:flex-end}.timeline-card{width:82%;aspect-ratio:710/462}.timeline-copy{font-size:13px;max-width:88%;text-align:left!important}.timeline-year{font-size:36px}
+      .paddock{min-height:1062px}.paddock-title{left:24px;top:24px;font-size:40px;max-width:90%}.paddock-portrait{height:599px;left:48.5%;bottom:250px;opacity:.9}.paddock-stats{left:24px;right:auto;top:205px;width:min(320px,calc(100% - 48px));display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.paddock-stat{min-height:66px}.paddock-copy{left:24px;bottom:410px;width:calc(100% - 48px);font-size:13px}.paddock-copy .cta{height:50px}.paddock-band{height:420px}.calendar{min-height:240px;grid-template-columns:repeat(3,1fr);padding:22px 24px;gap:16px 8px;border-top:1px solid rgb(255 255 255 / .15)}.calendar::before{display:none}.round:nth-child(-n+2){display:none}.round{font-size:10px}.round strong{font-size:16px}
+      .footer{padding:16px;min-height:680px}.footer-panel{inset:12px}.footer-title{display:none}.footer-logo{left:24px;top:24px}.footer-figure,.footer-helmet{display:none}.footer-nav{left:24px;top:282px;transform:none;width:calc(100% - 48px);font-size:30px;gap:18px}.footer-nav a{padding-bottom:8px;border-bottom:1px solid rgb(255 255 255 / .15)}.footer-nav a::after{content:"↗";float:right;color:var(--accent);font:400 18px/1 var(--font-sans)}.footer-bottom{left:24px;right:24px;bottom:22px;display:flex;flex-direction:column;align-items:stretch;gap:14px}.footer-bottom .cta{width:100%;min-width:0;order:1}.footer-socials{order:2;justify-content:flex-start}.footer-copy{order:3;font-size:10px}
+      .mobile-sheet{padding:20px 24px}.sheet-nav{font-size:42px}
+    }
+    @media(max-height:500px){.hero-content{padding-top:8px;padding-bottom:8px}.identity h1{font-size:clamp(38px,8vh,66px)}.identity-meta{gap:5px}.hero-middle{align-items:center}.hero-panels{margin-top:0}.hero-actions{padding-bottom:0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.map-grid,.hub-ping,.round.live .round-marker,.helmet-fill,.loader-meter i{animation:none!important}.timeline-card img,[data-reveal]{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="loading-veil" id="loadingVeil" role="status" aria-label="Loading GRID01 Racing Systems">
+    <div class="loader-center"><div class="helmet-loader"><div class="helmet-fill" id="helmetFill"></div></div><div class="loader-name">Kimi Antonelli</div></div>
+    <div class="loader-meter"><i id="loaderMeter"></i></div>
+  </div>
+  <div class="error-banner" id="errorBanner" role="alert"></div>
+  <div class="mobile-sheet" id="mobileSheet" role="dialog" aria-modal="true" aria-label="Primary navigation">
+    <div class="sheet-top"><a href="#top" class="sheet-logo"><img class="brand" src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/grido1-logo.webp" alt="GRID01 Racing Systems"></a><button class="sheet-close" aria-label="Close menu">×</button></div>
+    <nav class="sheet-nav"><a href="#driver">Driver</a><a href="#season">Season</a><a href="#timeline">Journal</a><a href="#paddock">Next race</a><a href="#footer">Store</a><a href="#driver">Garage ↗</a></nav>
+  </div>
+  <main id="top">
+    <div id="stack">
+      <section class="hero layer" id="driver" data-stack-layer aria-label="Kimi Antonelli">
+        <div class="layer-inner">
+          <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+          <img class="hero-fallback" id="heroFallback" src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/scene/person-diffuse.webp" crossorigin="anonymous" alt="Kimi Antonelli in the paddock">
+          <div class="hero-copy-ramp"></div>
+          <div class="hero-content">
+            <header class="masthead">
+              <a href="#top" aria-label="GRID01 Racing Systems"><img class="brand" src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/grido1-logo.webp" crossorigin="anonymous" alt="GRID01 Racing Systems"></a>
+              <nav class="nav-links" aria-label="Primary"><a href="#driver">Driver</a><a href="#season">Season</a><a href="#timeline">Journal</a><a href="#paddock">Next race</a><a href="#footer">Store</a></nav>
+              <a class="garage-link" href="#timeline"><span aria-hidden="true">[ </span>Garage<span aria-hidden="true"> → ]</span></a>
+              <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+            </header>
+            <div class="hero-middle">
+              <div class="identity" data-reveal>
+                <div class="identity-name"><span class="eyebrow driver-id">driver_012</span><h1 class="display">Kimi<br>Antonelli</h1></div>
+                <div class="identity-meta meta">
+                  <div><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/flag-italy.webp" crossorigin="anonymous" alt="Italy"><span>Italy</span></div>
+                  <div><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/icon-rookie.svg" crossorigin="anonymous" alt=""><span>Rookie season_2026</span></div>
+                  <div><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/mercedes-logo.webp" crossorigin="anonymous" alt=""><span>Mercedes-AMG F1 Team</span></div>
+                </div>
+              </div>
+              <div class="hero-panels">
+                <div class="bracket-panel meet-lines" data-reveal><strong>Hungarian GP</strong><span>Silverstone</span><span>July 12, 2026</span></div>
+                <div class="bracket-panel stats" data-reveal>
+                  <div class="stat-row"><span class="stat-icon">↗</span><div><div class="stat-label">Last result</div><div class="stat-value">P4</div></div></div>
+                  <div class="stat-row"><span class="stat-icon">▥</span><div><div class="stat-label">Points gained</div><div class="stat-value">+12</div></div></div>
+                  <div class="stat-row"><span class="stat-icon">◉</span><div><div class="stat-label">Championship</div><div class="stat-value">P1</div></div></div>
+                  <div class="stat-row"><span class="stat-icon">⌁</span><div><div class="stat-label">Points</div><div class="stat-value">118</div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <a class="trailer" href="#paddock"><span class="play">▶</span><span>Watch trailer<br><small>01:26</small></span></a>
+              <a class="cta" href="#timeline"><span>View profile</span><span class="arrow">↗</span></a>
+              <div class="socials"><a href="https://instagram.com" target="_blank" rel="noopener">inst</a><a href="https://x.com" target="_blank" rel="noopener">x</a><a href="https://youtube.com" target="_blank" rel="noopener">youtube</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="shade" aria-hidden="true"></div>
+      </section>
+      <section class="season layer" id="season" data-stack-layer aria-labelledby="seasonTitle">
+        <div class="layer-inner season-inner">
+          <div class="season-map" aria-hidden="true">
+            <svg viewBox="0 0 2560 1440" preserveAspectRatio="xMidYMid meet">
+              <g class="map-grid"><path d="M645 0V1440M1277 0V1440M1909 0V1440M0 698H2560"/><circle class="map-rings" cx="1278" cy="700" r="70"/><circle class="map-rings" cx="1278" cy="700" r="356"/><circle class="map-rings" cx="1278" cy="700" r="443"/></g>
+              <path d="M813.87 936.41L803.19 936.95L794.47 942.82L576.98 1105.84L561.86 1106.02L553.67 1093.21L563.46 1063.13L641.23 905.8L680.74 855.61L755.85 779.8L801.76 714.66L827.57 687.79L896.62 660.91L958.56 619.62L1031.17 556.8L1197.39 474.22L1296.52 411.93L1710.49 202.81L1736.12 202.64L1747.51 230.93L1703.9 275.25L1683.97 311.38L1702.12 342.34L1754.62 367.08L1774.73 415.67L1837.38 464.43L1874.58 535.09L1856.96 570.86L1825.99 574.24L1775.45 520.85L1730.6 493.44L1699.27 491.66L1445.49 568.55L1417.55 599.87L1404.73 656.46L1423.6 710.03L1484.64 741.89L1621.32 786.38L1684.86 823.94L1694.47 848.32L1682.37 910.43L1690.02 940.68L1776.87 990.87L1829.19 1040.88L1782.92 1122.75L1748.75 1155.14L1711.91 1157.63L1620.97 1129.33L1549.78 1082.88L1403.66 906.69L1343.51 862.91L1288.34 843.69L1246.51 837.82L1194.37 846.36L1067.47 901.53L991.48 925.38L914.24 943.89L883.81 904.2L866.37 894.59L838.07 910.61L813.87 936.41" class="map-track"/>
+              <path d="M813.87 936.41L803.19 936.95L794.47 942.82L576.98 1105.84L561.86 1106.02L553.67 1093.21L563.46 1063.13L641.23 905.8L680.74 855.61L755.85 779.8L801.76 714.66L827.57 687.79L896.62 660.91L958.56 619.62L1031.17 556.8L1197.39 474.22L1296.52 411.93L1710.49 202.81L1736.12 202.64L1747.51 230.93L1703.9 275.25L1683.97 311.38L1702.12 342.34L1754.62 367.08L1774.73 415.67L1837.38 464.43L1874.58 535.09L1856.96 570.86L1825.99 574.24L1775.45 520.85L1730.6 493.44L1699.27 491.66L1445.49 568.55L1417.55 599.87L1404.73 656.46L1423.6 710.03L1484.64 741.89L1621.32 786.38L1684.86 823.94L1694.47 848.32L1682.37 910.43L1690.02 940.68L1776.87 990.87L1829.19 1040.88L1782.92 1122.75L1748.75 1155.14L1711.91 1157.63L1620.97 1129.33L1549.78 1082.88L1403.66 906.69L1343.51 862.91L1288.34 843.69L1246.51 837.82L1194.37 846.36L1067.47 901.53L991.48 925.38L914.24 943.89L883.81 904.2L866.37 894.59L838.07 910.61L813.87 936.41" class="map-trace"/>
+              <circle class="hub-ping" cx="1278" cy="700" r="14"/><circle cx="1278" cy="700" r="8" fill="#02d2e3"/>
+            </svg>
+          </div>
+          <canvas class="chequer" data-chequer="light" aria-hidden="true"></canvas>
+          <div class="section-head" data-reveal><h2 class="display" id="seasonTitle">The season<br>so far<span style="color:#fff">.</span></h2><p>Every race is a step forward. Here's how the season is shaping up.</p></div>
+          <div class="season-plate" data-reveal><div class="plate-brand"><span><strong>F1</strong><b class="accent">/ 2026</b></span></div><div class="plate-stats"><div><b>P1</b><span>in the championship</span></div><div><b>6</b><span>wins</span></div><div><b>9</b><span>podiums.</span></div></div></div>
+        </div><div class="shade" aria-hidden="true"></div>
+      </section>
+      <section class="timeline" id="timeline" aria-labelledby="timelineTitle">
+        <canvas class="chequer" data-chequer="light" aria-hidden="true"></canvas>
+        <h2 class="timeline-title display" id="timelineTitle" data-reveal>From karts<br>to F1<span style="color:#fff">.</span></h2>
+        <div class="timeline-rail"><div class="timeline-progress" id="timelineProgress"></div></div><div class="timeline-marker" id="timelineMarker"></div>
+        <article class="timeline-row center" data-reveal><div class="timeline-card"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2012.webp" crossorigin="anonymous" alt="Kimi in kart overalls in the paddock, aged six"><span class="timeline-year">2012</span></div><p class="timeline-copy"><strong>The first kart.</strong> At six, Kimi discovered karting — turning a childhood curiosity into something of his own.</p></article>
+        <article class="timeline-row" data-reveal><div class="timeline-card"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2015.webp" crossorigin="anonymous" alt="Kimi holding a karting trophy at sunset"><span class="timeline-year">2015</span></div></article>
+        <article class="timeline-row center" data-reveal><div class="timeline-card"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2019.webp" crossorigin="anonymous" alt="Kimi signing with the Mercedes junior team"><span class="timeline-year">2019</span></div><p class="timeline-copy"><strong>Finding his people.</strong> Kimi joined the Mercedes Junior Programme, marking his first major step into professional motorsport.</p></article>
+        <article class="timeline-row" data-reveal><div class="timeline-card"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2021.webp" crossorigin="anonymous" alt="Kimi beside a single-seater in the garage"><span class="timeline-year">2021</span></div></article>
+        <article class="timeline-row center" data-reveal><div class="timeline-card"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2024.webp" crossorigin="anonymous" alt="Kimi walking the pit lane in Mercedes kit"><span class="timeline-year">2024</span></div><p class="timeline-copy"><strong>The year everything changed.</strong> Formula 2 brought Kimi closer to F1, while Mercedes confirmed him as their future race driver.</p></article>
+        <article class="timeline-row" data-reveal><div class="timeline-card"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2025.webp" crossorigin="anonymous" alt="Kimi in the Mercedes garage"><span class="timeline-year">2025</span></div></article>
+        <article class="timeline-row center" data-reveal><div class="timeline-card"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2026.webp" crossorigin="anonymous" alt="The Mercedes-AMG F1 car on track"><span class="timeline-year">2026</span></div><p class="timeline-copy"><strong>From karts to F1.</strong> Kimi is now racing at the highest level, with Bologna still his anchor — family, home and life beyond racing.</p></article>
+      </section>
+    </div>
+    <section class="paddock" id="paddock" aria-labelledby="paddockTitle">
+      <canvas class="contours" id="paddockContours" aria-hidden="true"></canvas><div class="paddock-band"></div>
+      <img class="paddock-portrait" src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/paddock/portrait.webp" crossorigin="anonymous" alt="Kimi Antonelli in the paddock">
+      <h2 class="paddock-title display" id="paddockTitle" data-reveal>From the<br>paddock<span class="accent">.</span></h2>
+      <div class="paddock-copy" data-reveal>A composed drive through a difficult weekend secured another podium — and kept Kimi at the top of the championship.<br><a class="cta" href="#timeline"><span>Read story</span><span class="arrow">↗</span></a></div>
+      <div class="paddock-stats" data-reveal><div class="paddock-stat"><span><small>Last result</small></span><strong>P4</strong></div><div class="paddock-stat"><span><small>Points gained</small></span><strong>+12</strong></div><div class="paddock-stat"><span><small>Championship</small></span><strong>P1</strong></div><div class="paddock-stat"><span><small>Points</small></span><strong>118</strong></div></div>
+      <div class="calendar" aria-label="Race calendar"><div class="round"><span>Round 11</span><strong>Austrian GP</strong><span>29 Jun</span><i class="round-marker"></i><b>P6</b></div><div class="round"><span>Round 12</span><strong>British GP</strong><span>12 Jul</span><i class="round-marker"></i><b>P4</b></div><div class="round live"><span>Round 13</span><strong>Belgian GP</strong><span>27 Jul</span><i class="round-marker"></i></div><div class="round"><span>Round 14</span><strong>Hungarian GP</strong><span>03 Aug</span><i class="round-marker"></i></div><div class="round"><span>Round 15</span><strong>Dutch GP</strong><span>31 Aug</span><i class="round-marker"></i></div></div>
+      <canvas class="chequer" data-chequer="dark" aria-hidden="true"></canvas>
+    </section>
+    <footer class="footer" id="footer">
+      <div class="footer-panel"><canvas class="footer-contours" id="footerContours" aria-hidden="true"></canvas></div>
+      <img class="footer-logo" src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/grido1-logo.webp" crossorigin="anonymous" alt="GRID01 Racing Systems">
+      <h2 class="footer-title display" data-reveal>Keep pushing<br>forward<span style="color:#fff">.</span></h2>
+      <nav class="footer-nav" aria-label="Footer"><a href="#driver">Driver</a><a href="#season">Season</a><a href="#timeline">Journal</a><a href="#paddock">Next race</a><a href="#footer">Store</a></nav>
+      <img class="footer-figure" src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/footer/body.webp" crossorigin="anonymous" alt="" aria-hidden="true">
+      <img class="footer-helmet" src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/footer/helmet.webp" crossorigin="anonymous" alt="Kimi Antonelli's helmet">
+      <div class="footer-bottom"><span class="footer-copy">© 2026 GRID01 Racing Systems. All rights reserved.</span><a class="cta" href="#footer"><span>Legal documents</span><span class="arrow">↗</span></a><div class="footer-socials"><a href="https://instagram.com" target="_blank" rel="noopener">inst</a><a href="https://x.com" target="_blank" rel="noopener">x</a><a href="https://youtube.com" target="_blank" rel="noopener">youtube</a></div></div>
+    </footer>
+  </main>
+  <script type="module">
+    import * as THREE from "three";
+    import Lenis from "lenis";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+    import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+
+    const ASSET_BASE_URL="https://storage.getlayers.ai/assets/kimi-04a9449ab2";
+    const heroAssets=`${ASSET_BASE_URL}/hero/scene`;
+    history.scrollRestoration="manual"; window.scrollTo(0,0);
+    const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const touch=matchMedia("(hover: none)").matches;
+    const mobile=innerWidth<768||(touch&&innerWidth<1024);
+    const dprCap=mobile?1:innerWidth<1280?1.25:1.5;
+
+    const subscribers=new Set(); let rafId=0, previous=0;
+    function tick(time){
+      rafId=0; const snapshot=[...subscribers];
+      for(const sub of snapshot){if(time-sub.last>sub.interval){sub.last=time;sub.fn(time,Math.min(64,time-previous||16.7));}}
+      previous=time;if(subscribers.size)rafId=requestAnimationFrame(tick);
+    }
+    function subscribe(fn,interval=0){const item={fn,interval,last:0};subscribers.add(item);if(!rafId)rafId=requestAnimationFrame(tick);return()=>{subscribers.delete(item);if(!subscribers.size&&rafId){cancelAnimationFrame(rafId);rafId=0;}};}
+    const lenis=reduceMotion?null:new Lenis({smoothWheel:true}); if(lenis)subscribe(t=>lenis.raf(t),0);
+
+    const veil=document.getElementById("loadingVeil"), meter=document.getElementById("loaderMeter"), helmetFill=document.getElementById("helmetFill"), errorBanner=document.getElementById("errorBanner");
+    let loadTarget=.7, loadValue=0, loadVelocity=0, sceneReady=false;
+    subscribe((time,dt)=>{
+      const steps=Math.min(64,dt);const force=170*(loadTarget-loadValue)-26*loadVelocity;loadVelocity+=force*steps/1000;loadValue+=loadVelocity*steps/1000;
+      if(Math.abs(loadTarget-loadValue)<.005&&Math.abs(loadVelocity)<.01)loadValue=loadTarget;
+      meter.style.transform=`scaleX(${loadValue})`;helmetFill.style.transform=`scaleY(${loadValue})`;
+    },0);
+    function showAssetError(url){errorBanner.textContent=`Unable to load required asset: ${url}`;errorBanner.classList.add("show");}
+    function finishLoader(){if(sceneReady)return;sceneReady=true;loadTarget=1;setTimeout(()=>veil.classList.add("done"),670);setTimeout(()=>veil.remove(),1600);}
+    const failSafe=setTimeout(()=>{if(!sceneReady){showAssetError(`${heroAssets}/helmet3.glb or hero textures`);finishLoader();}},9000);
+
+    const canvas=document.getElementById("heroCanvas");
+    let renderer, scene, camera, heroGroup, helmetPivot, headMaterial, backdropMaterial, ready=false, introStart=0;
+    const wireLines=[];
+    const trail=[];let pointer=new THREE.Vector2(.3,.1);let lastPointer=new THREE.Vector2(.3,.1);let pointerSpeed=0;
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const loader=new THREE.TextureLoader();loader.setCrossOrigin("anonymous");
+    const draco=new DRACOLoader();draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/libs/draco/gltf/");
+    const gltfLoader=new GLTFLoader();gltfLoader.setDRACOLoader(draco);
+
+    async function initScene(){
+      if(!canvas.getContext("webgl2")&&!canvas.getContext("webgl"))throw new Error("WebGL is unavailable");
+      renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!mobile,powerPreference:"high-performance"});
+      renderer.setPixelRatio(Math.min(devicePixelRatio||1,dprCap));renderer.setSize(innerWidth,innerHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+      scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,0,11);heroGroup=new THREE.Group();scene.add(heroGroup);
+      const uniforms={uTime:{value:0},uPointer:{value:new THREE.Vector2(.3,.1)},uIntro:{value:0},uNoise:{value:null},uResolution:{value:new THREE.Vector2(innerWidth,innerHeight)},uDepth:{value:null},uNormal:{value:null},uAlpha:{value:null}};
+      backdropMaterial=new THREE.ShaderMaterial({uniforms:{uTime:uniforms.uTime,uPointer:uniforms.uPointer},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec2 vUv;uniform float uTime;uniform vec2 uPointer;void main(){vec2 p=(vUv-.5)*vec2(2.2,1.2);p+=vec2(sin(p.y*.8+uTime*.45),cos(p.x*.7-uTime*.4))*.04;float f=sin(p.x*3.2+uTime*.3)*.5+sin(p.y*3.7-uTime*.22)*.35+sin((p.x+p.y)*2.5+uTime*.17)*.3;float line=1.-smoothstep(.035,.065,abs(fract(f*2.5)-.5));float glow=exp(-length(vUv-uPointer)*2.);vec3 ice=vec3(.969,.98,.984);vec3 tint=vec3(.77,.92,.94);gl_FragColor=vec4(mix(ice,tint,line*.16+glow*.045),1.);}`});
+      const backdrop=new THREE.Mesh(new THREE.PlaneGeometry(30,18),backdropMaterial);backdrop.position.z=-5;scene.add(backdrop);
+      const urls=[`${heroAssets}/person-diffuse.webp`,`${heroAssets}/person-depth.webp`,`${heroAssets}/person-alpha.webp`,`${heroAssets}/person-normal.webp`,`${heroAssets}/noise.webp`];
+      const [diffuse,depth,alpha,normal,noise,hdr,gltf]=await Promise.all([
+        ...urls.map(url=>loader.loadAsync(url).catch(()=>{showAssetError(url);throw new Error(`Failed asset: ${url}`)})),
+        new RGBELoader().loadAsync(`${heroAssets}/studio-light.hdr`).catch(()=>{const u=`${heroAssets}/studio-light.hdr`;showAssetError(u);throw new Error(`Failed asset: ${u}`)}),
+        gltfLoader.loadAsync(`${heroAssets}/helmet3.glb`).catch(()=>{const u=`${heroAssets}/helmet3.glb`;showAssetError(u);throw new Error(`Failed asset: ${u}`)})
+      ]);
+      diffuse.colorSpace=THREE.SRGBColorSpace;noise.wrapS=noise.wrapT=THREE.RepeatWrapping;
+      uniforms.uDepth.value=depth;uniforms.uNormal.value=normal;uniforms.uAlpha.value=alpha;uniforms.uNoise.value=noise;
+      const portraitUniforms={uDiffuse:{value:diffuse},uDepth:{value:depth},uAlpha:{value:alpha},uNormal:{value:normal},uPointer:{value:new THREE.Vector2(.3,.1)},uTime:{value:0}};
+      headMaterial=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:portraitUniforms,vertexShader:`varying vec2 vUv;uniform sampler2D uDepth;uniform vec2 uPointer;void main(){vUv=uv;vec3 p=position;float d=texture2D(uDepth,uv).r;p.z+=(d-.5)*.16+dot(uPointer,uv-.5)*.025;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,fragmentShader:`varying vec2 vUv;uniform sampler2D uDiffuse;uniform sampler2D uAlpha;uniform sampler2D uNormal;uniform vec2 uPointer;uniform float uTime;void main(){vec4 c=texture2D(uDiffuse,vUv);float a=texture2D(uAlpha,vUv).r;vec3 n=normalize(texture2D(uNormal,vUv).rgb*2.-1.);vec2 lightUv=vec2(.5)+uPointer*.35;float light=max(.55,dot(n,normalize(vec3(lightUv-vUv,.65))));float glow=exp(-length(vUv-lightUv)*5.)*.12;gl_FragColor=vec4(c.rgb*(light+glow),a*c.a);}`});
+      const head=new THREE.Mesh(new THREE.PlaneGeometry(5.35,5.35),headMaterial);head.position.set(-.25,.05,-1.15);heroGroup.add(head);
+      const pmrem=new THREE.PMREMGenerator(renderer);pmrem.compileEquirectangularShader();const env=pmrem.fromEquirectangular(hdr).texture;scene.environment=env;hdr.dispose();pmrem.dispose();
+      const model=gltf.scene;const box=new THREE.Box3().setFromObject(model);const size=box.getSize(new THREE.Vector3());const center=box.getCenter(new THREE.Vector3());const scale=4.2/Math.max(size.y,size.x);model.scale.setScalar(scale);model.position.sub(center.multiplyScalar(scale));
+      helmetPivot=new THREE.Group();helmetPivot.position.set(0,-.56,.35);helmetPivot.add(model);heroGroup.add(helmetPivot);
+      const meshes=[];model.traverse(obj=>{if(!obj.isMesh)return;obj.castShadow=false;obj.frustumCulled=true;const originals=Array.isArray(obj.material)?obj.material:[obj.material];const modified=originals.map(mat=>{const clone=mat.clone();clone.transparent=true;clone.depthWrite=false;clone.onBeforeCompile=shader=>{
+        shader.uniforms.uTime=uniforms.uTime;shader.uniforms.uIntro=uniforms.uIntro;shader.uniforms.uNoise=uniforms.uNoise;shader.uniforms.uResolution=uniforms.uResolution;shader.uniforms.uTrail={value:Array.from({length:12},()=>new THREE.Vector2(-3,-3))};mat.userData.shader=shader;
+        shader.fragmentShader=shader.fragmentShader.replace("#include <common>",`#include <common>\nuniform float uTime;uniform float uIntro;uniform sampler2D uNoise;uniform vec2 uResolution;uniform vec2 uTrail[12];`);
+        shader.fragmentShader=shader.fragmentShader.replace("#include <dithering_fragment>",`float n=texture2D(uNoise,gl_FragCoord.xy/uResolution*2.9+vec2(0.,uTime*.035)).r;float band=mix(1.-gl_FragCoord.y/uResolution.y,n,.45);float front=smoothstep(.14,1.,uIntro);float intact=1.-smoothstep(front-.02,front+.02,band);float d=1.;for(int i=0;i<12;i++){d=min(d,distance(gl_FragCoord.xy/uResolution,uTrail[i]));}float brush=1.-smoothstep(.035,.075,d);float vis=max(intact,brush);diffuseColor.a*=vis;\n#include <dithering_fragment>`);
+        };clone.needsUpdate=true;return clone;});obj.material=Array.isArray(obj.material)?modified:modified[0];meshes.push(obj);});
+      meshes.forEach(mesh=>{const wire=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,35),new THREE.LineBasicMaterial({color:0x090a0b,transparent:true,opacity:.045}));mesh.add(wire);wireLines.push(wire);});
+      scene.add(new THREE.HemisphereLight(0xffffff,0x667078,2.1));const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(-4,6,8);scene.add(key);
+      await renderer.compileAsync(scene,camera);renderer.render(scene,camera);document.getElementById("driver").classList.add("webgl-ready");ready=true;introStart=performance.now();sceneReady=true;loadTarget=1;clearTimeout(failSafe);setTimeout(()=>{veil.classList.add("done");document.querySelectorAll("[data-reveal]").forEach((el,i)=>setTimeout(()=>el.classList.add("shown"),i*70));},670);setTimeout(()=>veil.remove(),1600);
+      return true;
+    }
+    function resizeScene(){if(!renderer||!camera)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,dprCap));renderer.setSize(innerWidth,innerHeight,false);}
+    function updateScene(time){if(!ready||!renderer)return;const seconds=(time-introStart)/1000;backdropMaterial.uniforms.uTime.value=seconds;backdropMaterial.uniforms.uPointer.value.copy(pointer);const intro=clamp(seconds/4,0,1);
+      if(helmetPivot){helmetPivot.rotation.y+=(pointer.x*.036-helmetPivot.rotation.y)*.17;helmetPivot.rotation.x+=(-pointer.y*.043-helmetPivot.rotation.x)*.17;}
+      heroGroup.position.x+=(pointer.x*.12-heroGroup.position.x)*.12;heroGroup.position.y+=(-pointer.y*.08-heroGroup.position.y)*.12;
+      if(headMaterial){headMaterial.uniforms.uPointer.value.copy(pointer);headMaterial.uniforms.uTime.value=seconds;}
+      scene.traverse(obj=>{if(!obj.isMesh)return;const mats=Array.isArray(obj.material)?obj.material:[obj.material];for(const mat of mats){if(mat.userData.shader){mat.userData.shader.uniforms.uTime.value=seconds;mat.userData.shader.uniforms.uIntro.value=intro;mat.userData.shader.uniforms.uResolution.value.set(innerWidth,innerHeight);mat.userData.shader.uniforms.uTrail.value=Array.from({length:12},(_,i)=>{const p=trail[trail.length-1-i];return new THREE.Vector2(p?.x??-3,p?.y??-3)});}}});
+      const scan=.09*Math.exp(-Math.pow((seconds%3.1-1.55)/.45,2));wireLines.forEach(line=>{line.material.opacity=scan;line.visible=intro<1;});
+      if(seconds>5&&reduceMotion){renderer.render(scene,camera);stopScene();return;}renderer.render(scene,camera);
+    }
+    let stopScene=()=>{};
+    try{await initScene();stopScene=subscribe(updateScene,mobile?1000/60-2:0);}catch(error){clearTimeout(failSafe);showAssetError(error.message||"WebGL scene could not be initialized");finishLoader();}
+    addEventListener("resize",resizeScene,{passive:true});
+    addEventListener("pointermove",event=>{if(reduceMotion)return;const x=event.clientX/innerWidth*2-1,y=1-event.clientY/innerHeight*2;const next=new THREE.Vector2(x,y);pointerSpeed=next.distanceTo(lastPointer);lastPointer.copy(next);pointer.copy(next);trail.push({x:event.clientX/innerWidth,y:1-event.clientY/innerHeight,t:performance.now()});while(trail.length>12)trail.shift();},{passive:true});
+
+    const hero=document.getElementById("driver"),season=document.getElementById("season"),timeline=document.getElementById("timeline");
+    const pinned=[...document.querySelectorAll("[data-stack-layer]")].map((layer,index)=>({inner:layer.querySelector(".layer-inner"),shade:layer.querySelector(".shade"),next:document.querySelectorAll("[data-stack-layer]")[index+1]})).filter(x=>x.next);
+    let scrollQueued=false;function updateScroll(){scrollQueued=false;const view=innerHeight||1;for(const item of pinned){const p=clamp(1-item.next.getBoundingClientRect().top/view,0,1);const shrink=innerWidth<640?0:.1;item.inner.style.transform=p>0&&shrink?`scale(${1-shrink*p})`:"";item.shade.style.opacity=String(.55*p);item.inner.style.visibility=p>=1?"hidden":"visible";}
+      const r=timeline.getBoundingClientRect();const progress=clamp((innerHeight*.5-r.top)/(r.height+innerHeight*.5),0,1);document.getElementById("timelineProgress").style.height=`${progress*100}%`;document.getElementById("timelineMarker").style.transform=`translate(-50%,-50%) rotate(${progress*1800}deg)`;
+      const sr=season.getBoundingClientRect();if(sr.top<innerHeight&&sr.bottom>0)season.classList.add("is-active");
+      document.querySelectorAll("[data-chequer]").forEach(c=>{const box=c.getBoundingClientRect();const p=clamp(1-box.top/innerHeight,0,1);drawChequer(c,p,c.dataset.chequer==="dark"?"dark":"light");});
+    }
+    addEventListener("scroll",()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateScroll)}},{passive:true});addEventListener("resize",updateScroll,{passive:true});updateScroll();
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("shown");revealObserver.unobserve(entry.target)}}),{threshold:.1,rootMargin:"0px 0px -8% 0px"});document.querySelectorAll("[data-reveal]").forEach(el=>revealObserver.observe(el));
+    function drawChequer(canvas,progress,carry){const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(rect.width*dpr)||canvas.height!==Math.round(rect.height*dpr)){canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr)}const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,rect.width,rect.height);const cell=24,rows=Math.ceil(rect.height/cell),cols=Math.ceil(rect.width/cell),lift=progress*2,solid=.16;for(let y=0;y<rows;y++){const depth=y/Math.max(1,rows-1)+lift;if(depth>1)break;const filled=depth<=solid,fade=clamp(1-(depth-solid)/(1-solid),0,1);for(let x=0;x<cols;x++){let h=Math.imul(x,374761393)+Math.imul(y,668265263);h=Math.imul(h^(h>>>13),1274126177);const noise=((h^(h>>>16))>>>0)/4294967295;if(!filled&&((x+y)%2||noise>fade))continue;ctx.fillStyle=!filled&&noise<.06?"#02d2e3":(carry==="dark"?"#090a0b":"#f7fafb");ctx.fillRect(x*cell,y*cell,cell,cell)}}}
+    const contours=(canvas,color)=>{const ctx=canvas.getContext("2d");let w=0,h=0,active=false;const resize=()=>{const r=canvas.getBoundingClientRect();w=r.width;h=r.height;const d=Math.min(devicePixelRatio||1,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0)};resize();addEventListener("resize",resize,{passive:true});const field=(x,y,t)=>.5+.25*(Math.sin(x+t*.6)+Math.sin(y*.85-t*.45)+Math.sin((x+y)*.65+t*.35)+Math.sin((x-y)*.95-t*.55));const draw=time=>{if(!active)return;ctx.clearRect(0,0,w,h);ctx.strokeStyle=color;ctx.globalAlpha=.72;ctx.lineWidth=1;ctx.beginPath();const cols=Math.max(18,Math.round(96*w/Math.max(w,h))),rows=Math.max(18,Math.round(96*h/Math.max(w,h))),sx=w/cols,sy=h/rows,t=time*.0003;for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=i*sx,y=j*sy,f=field(i/cols*8,j/rows*8,t);if(Math.sin(f*10)>0){ctx.moveTo(x,y);ctx.lineTo(x+sx*.45,y+sy*.25)}}ctx.stroke();ctx.globalAlpha=1;requestAnimationFrame(draw)};const io=new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active)requestAnimationFrame(draw)});io.observe(canvas)};
+    contours(document.getElementById("paddockContours"),"rgba(9,10,11,.18)");contours(document.getElementById("footerContours"),"rgba(255,255,255,.3)");
+    const menu=document.getElementById("mobileSheet"),toggle=document.getElementById("menuToggle"),close=menu.querySelector(".sheet-close");function closeMenu(){menu.classList.remove("open");toggle.setAttribute("aria-expanded","false");if(lenis)lenis.start();document.documentElement.style.overflow="";toggle.focus()}toggle.addEventListener("click",()=>{menu.classList.add("open");toggle.setAttribute("aria-expanded","true");if(lenis)lenis.stop();document.documentElement.style.overflow="hidden";close.focus()});close.addEventListener("click",closeMenu);menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("open"))closeMenu()});matchMedia("(min-width: 1280px)").addEventListener("change",e=>{if(e.matches&&menu.classList.contains("open"))closeMenu()});
+  </script>
+</body>
+</html>

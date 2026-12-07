@@ -470,8 +470,8 @@ async function downloadPortfolio() {
         });
 
         pdf.setProperties({
-            title: 'Portofolio Silva Aulia Nursamsiah',
-            subject: 'Portofolio profesional',
+            title: 'Portfolio of Silva Aulia Nursamsiah',
+            subject: 'Professional portfolio',
             author: 'Silva Aulia Nursamsiah',
         });
 
@@ -542,7 +542,7 @@ async function downloadPortfolio() {
             canvas.height = 0;
         }
 
-        await pdf.save('Portofolio_Silva_Aulia_Nursamsiah.pdf', { returnPromise: true });
+        await pdf.save('Portfolio_Silva_Aulia_Nursamsiah.pdf', { returnPromise: true });
     } finally {
         exportRoot.remove();
         style.remove();
@@ -561,13 +561,13 @@ function bindDownloadButton() {
 
         downloadButton.disabled = true;
         downloadButton.setAttribute('aria-busy', 'true');
-        downloadButton.textContent = 'Menyiapkan PDF...';
+        downloadButton.textContent = 'Preparing PDF...';
 
         try {
             await downloadPortfolio();
         } catch (error) {
             console.error('Portfolio PDF download failed:', error);
-            window.alert('PDF gagal dibuat. Silakan coba lagi.');
+            window.alert('Could not create the PDF. Please try again.');
         } finally {
             downloadButton.innerHTML = originalMarkup;
             downloadButton.disabled = false;
