@@ -44,6 +44,9 @@
         #warpCardsRoot{margin-inline:calc(-1 * var(--gutter))}.work-archive-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:55px 0 0;padding-top:18px;border-top:1px solid rgba(230,205,255,.18)}.work-archive-head .eyebrow{color:#c7a0ff}.work-archive-head p{margin:0;color:#b8a9c4;font-size:12px}
         @media(max-width:620px){.work-archive-head{display:block;margin-top:38px}.work-archive-head p{margin-top:9px}}
     </style>
+    <style>
+        .education-gpa{margin-top:18px;color:var(--cyan-dark)}.education-gpa strong{font:600 clamp(28px,3.5vw,46px)/1 var(--display);letter-spacing:-.045em}
+    </style>
 </head>
 <body>
     <div class="grain" aria-hidden="true"></div>
@@ -56,7 +59,7 @@
         <section class="section journey-section" id="journey">
             <div class="journey-head"><div><div class="section-kicker eyebrow"><i></i> Education</div><h2 class="section-title display reveal">A foundation<br>for <span class="accent">building.</span></h2></div><p class="reveal">Formal study gave me the grounding to work across software, data, and human-centered design.</p></div>
             <div class="timeline"><div class="timeline-progress" id="timelineProgress"></div>
-                <article class="timeline-item reveal"><span class="timeline-dot"></span><div class="timeline-date">2022 &ndash; 2026 / Education</div><div><h3>Informatics Engineering</h3><p class="timeline-org">Suryakancana University</p><p>Coursework included web programming, software development, databases, software engineering, and user interface and experience design.</p></div></article>
+                <article class="timeline-item reveal"><span class="timeline-dot"></span><div class="timeline-date">2022 &ndash; 2026 / Education</div><div><h3>Informatics Engineering</h3><p class="timeline-org">Suryakancana University</p><p>Coursework included web programming, software development, databases, software engineering, and user interface and experience design.</p><div class="education-gpa" aria-label="GPA: 3.69 out of 4.00"><strong>GPA 3.69/4.00</strong></div></div></article>
             </div>
         </section>
 

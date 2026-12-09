@@ -25,6 +25,20 @@ type Certificate = {
 const CERTIFICATE_DIR = "/images/certificates/";
 const CERTIFICATES: Certificate[] = [
   {
+    image: "special-skill-website-development-ai.webp",
+    title: "Website Development With AI",
+    date: "Certificate of completion · 8 Dec 2026",
+    description: "Special Skill Indonesia · Verification code fe369fbd441a8dee",
+    pdf: `${CERTIFICATE_DIR}special-skill-website-development-ai.pdf`,
+  },
+  {
+    image: "special-skill-ui-ux-design.webp",
+    title: "UI/UX Design",
+    date: "Certificate of completion · 8 Dec 2026",
+    description: "Special Skill Indonesia · Verification code 8a0387fdcda077d5",
+    pdf: `${CERTIFICATE_DIR}special-skill-ui-ux-design.pdf`,
+  },
+  {
     image: "excel-for-business-simplilearn.webp",
     title: "Excel for Business",
     date: "Certificate of completion · 29 Oct 2026",
