@@ -56,15 +56,15 @@
     <main>
         <div id="livingRoot" role="region" aria-label="Studio introduction and gallery"></div>
 
+        <section class="section work-section" id="work">
+            <div id="folioRoomRoot" role="region" aria-label="Interactive project gallery"></div>
+        </section>
+
         <section class="section journey-section" id="journey">
             <div class="journey-head"><div><div class="section-kicker eyebrow"><i></i> Education</div><h2 class="section-title display reveal">A foundation<br>for <span class="accent">building.</span></h2></div><p class="reveal">Formal study gave me the grounding to work across software, data, and human-centered design.</p></div>
             <div class="timeline"><div class="timeline-progress" id="timelineProgress"></div>
                 <article class="timeline-item reveal"><span class="timeline-dot"></span><div class="timeline-date">2022 &ndash; 2026 / Education</div><div><h3>Informatics Engineering</h3><p class="timeline-org">Suryakancana University</p><p>Coursework included web programming, software development, databases, software engineering, and user interface and experience design.</p><div class="education-gpa" aria-label="GPA: 3.69 out of 4.00"><strong>GPA 3.69/4.00</strong></div></div></article>
             </div>
-        </section>
-
-        <section class="section work-section" id="work">
-            <div id="folioRoomRoot" role="region" aria-label="Interactive project book shelf"></div>
         </section>
 
         <div id="certificatesRoot" role="region" aria-label="Certificates"></div>
