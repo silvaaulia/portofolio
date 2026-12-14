@@ -85,7 +85,7 @@ const CERTIFICATES: Certificate[] = [
   },
 ];
 
-function CertificateMarquee() {
+export function CertificateMarquee() {
   const [selected, setSelected] = useState<Certificate | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -313,7 +313,6 @@ export function LivingStudio() {
         <CellCoreHero />
       </div>
 
-      <CertificateMarquee />
     </div>
   );
 }

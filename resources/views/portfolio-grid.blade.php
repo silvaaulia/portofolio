@@ -67,6 +67,8 @@
             <div id="folioRoomRoot" role="region" aria-label="Interactive project book shelf"></div>
         </section>
 
+        <div id="certificatesRoot" role="region" aria-label="Certificates"></div>
+
         <div class="ticker" aria-label="Areas of focus"><div class="ticker-track"><span>UI / UX DESIGN</span><b>✳</b><span>WEB DEVELOPMENT</span><b>✳</b><span>INFORMATION SYSTEMS</span><b>✳</b><span>DATABASES</span></div></div>
 
         <div id="servicesRoot"></div>
