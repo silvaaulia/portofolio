@@ -300,10 +300,6 @@ export function LivingStudio() {
           <ContactButton label="Start a conversation" />
         </div>
       </section>
-      <div id="cellCoreRoot" aria-label="Silva Aulia interactive portfolio opening">
-        <CellCoreHero />
-      </div>
-
       <section className="ls-about" id="about" aria-labelledby="ls-about-heading">
         <div className="ls-about-copy">
           <h2 id="ls-about-heading">About me</h2>
@@ -312,6 +308,10 @@ export function LivingStudio() {
           <p className="ls-about-text">{ABOUT_EXPERIENCE}</p>
         </div>
       </section>
+
+      <div id="cellCoreRoot" aria-label="Silva Aulia interactive portfolio opening">
+        <CellCoreHero />
+      </div>
 
       <CertificateMarquee />
     </div>
