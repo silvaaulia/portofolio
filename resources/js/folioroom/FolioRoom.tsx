@@ -15,6 +15,7 @@ type Project = {
   note: string;
   gallery?: { image: string; label: string }[];
   link?: string;
+  linkLabel?: string;
 };
 
 type DragState = { pointerId: number; startX: number; startOffset: number; lastX: number; lastTime: number };
@@ -44,6 +45,13 @@ const kpiGallery = kpiLabels.map((label, index) => ({
   image: `/images/kpi-system/screen-${String(index + 1).padStart(2, "0")}.png`,
 }));
 
+const varmanGallery = [
+  "Logo construction", "Primary identity and applications", "Alternate logo", "Logo variations",
+].map((label, index) => ({
+  label,
+  image: `/images/varman/page-${index + 1}-v2.png`,
+}));
+
 const projects: Project[] = [
   {
     id: "fitness", title: "Big Brother Fitness System", category: "Systems", year: "2025",
@@ -53,8 +61,16 @@ const projects: Project[] = [
   },
   {
     id: "kpi", title: "KPI Management System", category: "Systems", year: "2025",
-    image: "/images/kpi-project.png", coverImage: "/images/kpi-cover.jpeg", coverImages: ["/images/kpi-project.png", "/images/mock-kpi.png"], gallery: kpiGallery, accent: "#54734b", coverBg: "#e9eee5", coverInk: "#1b251d", tools: "System design · Dashboard · Figma",
+    image: "/images/kpi-project.png", coverImage: "/images/kpi-cover.jpeg?v=2", coverImages: ["/images/kpi-project.png", "/images/mock-kpi.png"], gallery: kpiGallery, accent: "#54734b", coverBg: "#e9eee5", coverInk: "#1b251d", tools: "System design · Dashboard · Figma",
     note: "A workspace for task management, performance tracking, and operational reporting.",
+  },
+  {
+    id: "varman", title: "VARMAN Brand Identity", category: "Brand Design", year: "2026",
+    image: "/images/varman/page-2-v2.png", coverImage: "/images/varman/cover-mockups-v2.png", gallery: varmanGallery,
+    accent: "#34469d", coverBg: "#f8f7f3", coverInk: "#13243a",
+    tools: "Logo design · Brand identity · Adobe Illustrator",
+    note: "A brand identity concept for a healthcare compliance product. The shield-inspired monogram, navy and blue palette, and application mockups create a clear, professional look across digital experiences, stationery, and signage.",
+    link: "/images/varman/varman-brand-identity.pdf?v=2", linkLabel: "View brand board PDF",
   },
   {
     id: "lorong", title: "Lorong Temu", category: "Web", year: "2025",
@@ -200,7 +216,7 @@ export function FolioRoom() {
         <svg className="folio-mask folio-mask-top" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z" fill="white" /></svg>
         <div className={"folio-project-viewport" + (dragging ? " is-dragging" : "")} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
           <div className="folio-project-track" ref={track}>
-            {[...projects, ...projects].map((project, index) => <button className={"folio-project-card" + (project.id === "fitness" ? " is-fitness-cover" : project.coverImage ? " is-image-cover" : " is-collage-cover") + (project.id === "admissions" ? " is-admissions-cover" : "")} key={project.id + "-" + index} type="button" aria-label={"Open " + project.title + " project details"} style={{ "--preview-image": `url("${project.coverImage ?? project.image}")`, "--cover-accent": project.accent ?? "#b9f438", "--cover-bg": project.coverBg ?? "#eef0e9", "--cover-ink": project.coverInk ?? "#20251f" } as CSSProperties} onClick={() => openProject(project)}>
+            {[...projects, ...projects].map((project, index) => <button className={"folio-project-card" + (project.id === "fitness" ? " is-fitness-cover" : project.coverImage ? " is-image-cover" : " is-collage-cover") + (project.id === "admissions" ? " is-admissions-cover" : "") + (project.id === "varman" ? " is-varman-cover" : "")} key={project.id + "-" + index} type="button" aria-label={"Open " + project.title + " project details"} style={{ "--preview-image": `url("${project.coverImage ?? project.image}")`, "--cover-accent": project.accent ?? "#b9f438", "--cover-bg": project.coverBg ?? "#eef0e9", "--cover-ink": project.coverInk ?? "#20251f" } as CSSProperties} onClick={() => openProject(project)}>
               {project.id === "fitness" || project.coverImage ? <img src={project.coverImage ?? project.image} alt="" loading={index < projects.length ? "eager" : "lazy"} draggable="false" /> : <>
                 <span className="folio-cover-grid" aria-hidden="true" />
                 <span className="folio-cover-kicker">SELECTED WORK&nbsp; / &nbsp;{project.category.toUpperCase()}</span>
@@ -225,7 +241,7 @@ export function FolioRoom() {
         <div className="folio-modal-panel">
           <button className="folio-modal-close" type="button" aria-label="Close project details" onClick={() => setSelected(null)}>×</button>
           <div className="folio-modal-visual">
-            <img src={currentSlide.image} alt={currentSlide.label} />
+            <img src={currentSlide.image} alt={currentSlide.label} style={{ width: selected.id === "varman" ? "56%" : "100%", height: "100%", maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />
             {slides.length > 1 && <>
               <button className="folio-slide-arrow previous" type="button" onClick={() => moveSlide(-1)} aria-label="Previous image">←</button>
               <button className="folio-slide-arrow next" type="button" onClick={() => moveSlide(1)} aria-label="Next image">→</button>
@@ -238,7 +254,7 @@ export function FolioRoom() {
             <p className="folio-modal-caption">{currentSlide.label}</p>
             <p className="folio-modal-tools">{selected.tools}</p>
             <p className="folio-modal-note">{selected.note}</p>
-            {selected.link && <a className="folio-modal-link" href={selected.link} target="_blank" rel="noreferrer">Open project ↗</a>}
+            {selected.link && <a className="folio-modal-link" href={selected.link} target="_blank" rel="noreferrer">{selected.linkLabel ?? "Open project"} ↗</a>}
             {slides.length > 1 && <div className="folio-dots" aria-label="Choose project image">{slides.map((item, index) => <button key={item.image} type="button" className={slide === index ? "active" : ""} aria-label={`Show ${item.label}`} onClick={() => setSlide(index)} />)}</div>}
           </aside>
         </div>
